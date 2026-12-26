@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@hoopsdaily.tw 每日戰犯 / 空砍排行榜產圖機</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --orange: #f97316;
+      --orange-light: #fb923c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif; }
+    body {
+      margin: 0; padding: 20px; background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .controls {
+      width: 100%; max-width: 540px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input[type="date"], button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer;
+    }
+    button.primary { background: var(--orange); border-color: var(--orange); font-weight: 700; color: #fff; }
+    button.active { background: var(--orange); border-color: var(--orange); font-weight: 700; }
+    button:hover { opacity: 0.9; }
+    .status { font-size: 13px; color: var(--muted); }
+
+    /* 圖卡本體 (3:4 比例，適合 Threads / IG) */
+    #card-export {
+      width: 450px; min-height: 600px; padding: 28px 24px 22px;
+      background: linear-gradient(165deg, #0f172a 0%, #172554 55%, #0f172a 100%);
+      border-radius: 16px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { font-size: 13px; font-weight: 800; color: var(--orange-light); letter-spacing: 1px; }
+    .date-tag { font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 99px; }
+
+    .card-title { font-size: 28px; font-weight: 900; margin: 0 0 6px; letter-spacing: 0.5px; }
+    .card-sub { font-size: 13px; color: #cbd5e1; margin: 0 0 18px; }
+
+    .list { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .item {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 4px solid var(--orange); border-radius: 12px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .item.rank-1 { border-left-color: #f97316; background: rgba(249, 115, 22, 0.12); }
+    .player-info { display: flex; flex-direction: column; gap: 4px; }
+    .player-name { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .team-badge {
+      font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;
+      background: #334155; color: #f8fafc;
+    }
+    .game-meta { font-size: 12px; color: var(--muted); }
+    .stat-main { text-align: right; }
+    .stat-big { font-size: 20px; font-weight: 900; color: var(--orange-light); }
+    .stat-detail { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    .card-footer {
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex; justify-content: space-between; font-size: 11px; color: var(--muted);
+    }
+
+    .copy-box {
+      width: 100%; max-width: 540px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    textarea {
+      width: 100%; height: 110px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+      font-size: 14px; line-height: 1.5; resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <div class="row" style="justify-content: space-between;">
+      <strong>🏀 @hoopsdaily.tw 排行榜產圖機</strong>
+      <button onclick="loadDemo()">載入範例資料</button>
+    </div>
+    <div class="row">
+      <label style="font-size:13px; color:#94a3b8;">美國賽程日期：</label>
+      <input type="date" id="dateInput" />
+      <button class="primary" onclick="fetchFromESPN()">抓 ESPN 即時賽果</button>
+      <button onclick="loadLocalJSON()">讀本地 JSON</button>
+    </div>
+    <div class="row">
+      <button id="tab-brick" class="active" onclick="switchTab('brick')">🧱 今日打鐵戰犯</button>
+      <button id="tab-empty" onclick="switchTab('empty')">😭 今日空砍王</button>
+      <button id="tab-mvp" onclick="switchTab('mvp')">🔥 今日大腿神人</button>
+    </div>
+    <div class="row">
+      <button class="primary" style="width:100%;" onclick="downloadPNG()">⬇️ 一鍵下載圖卡 PNG（無 AI 標籤）</button>
+    </div>
+    <div class="status" id="statusText">提示：台灣 12/26 聖誕大戰對應美國日期 2026-12-25。</div>
+  </div>
+
+  <!-- 匯出圖卡區 -->
+  <div id="card-export">
+    <div>
+      <div class="card-header">
+        <span class="brand">🏀 @HOOPSDAILY.TW</span>
+        <span class="date-tag" id="cardDate">2026/12/26</span>
+      </div>
+      <h1 class="card-title" id="cardTitle">🧱 今日打鐵戰犯榜</h1>
+      <p class="card-sub" id="cardSub">出手 ≥ 10 次｜依打鐵數（投籃不進）與正負值排行</p>
+      <div class="list" id="rankList"></div>
+    </div>
+    <div class="card-footer">
+      <span>不吹不黑・純數據說話</span>
+      <span>FOLLOW @HOOPSDAILY.TW</span>
+    </div>
+  </div>
+
+  <!-- Threads 文案草稿區 -->
+  <div class="copy-box">
+    <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+      <strong style="font-size:14px;">📝 Threads 貼文草稿（自動生成）</strong>
+      <button onclick="copyCaption()">複製文案</button>
+    </div>
+    <textarea id="captionBox"></textarea>
+  </div>
+
+<script>
+  let currentData = null;
+  let currentTab = 'brick';
+
+  // 預設日期設為美國昨天（台灣今日賽程）
+  const now = new Date();
+  const usDate = new Date(now.getTime() - 16 * 3600 * 1000);
+  document.getElementById('dateInput').value = usDate.toISOString().split('T')[0];
+
+  function setStatus(msg) {
+    document.getElementById('statusText').textContent = msg;
+  }
+
+  function parseMadeAtt(str) {
+    if (!str || !str.includes('-')) return [0, 0];
+    const [m, a] = str.split('-').map(Number);
+    return [m || 0, a || 0];
+  }
+
+  // 直接從 ESPN 公開 API 抓資料
+  async function fetchFromESPN() {
+    const dateVal = document.getElementById('dateInput').value.replaceAll('-', '');
+    setStatus('正在向 ESPN 抓取賽程與 Box Score...');
+    try {
+      const sbRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${dateVal}`);
+      const sb = await sbRes.json();
+      const events = (sb.events || []).filter(e => e.status?.type?.completed);
+
+      if (events.length === 0) {
+        setStatus('該日期目前還沒有已結束的比賽（或還沒開打），可先點「載入範例資料」測試版面。');
+        return;
+      }
+
+      const players = [];
+      for (const ev of events) {
+        const sumRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${ev.id}`);
+        const sum = await sumRes.json();
+
+        const comp = sum.header?.competitions?.[0];
+        const teamsMap = {};
+        (comp?.competitors || []).forEach(c => {
+          teamsMap[c.team.abbreviation] = {
+            win: Boolean(c.winner),
+            score: c.score,
+            opp: (comp.competitors.find(x => x.id !== c.id)?.team?.abbreviation) || '',
+            oppScore: (comp.competitors.find(x => x.id !== c.id)?.score) || ''
+          };
+        });
+
+        for (const teamBlock of (sum.boxscore?.players || [])) {
+          const abbr = teamBlock.team.abbreviation;
+          const tInfo = teamsMap[abbr] || { win: false, score: '', opp: '', oppScore: '' };
+          const statObj = teamBlock.statistics?.[0];
+          if (!statObj) continue;
+          const labels = statObj.labels || [];
+          const idx = (k) => labels.indexOf(k);
+
+          for (const ath of (statObj.athletes || [])) {
+            if (ath.didNotPlay || !ath.stats || ath.stats.length === 0) continue;
+            const s = ath.stats;
+            const [fgm, fga] = parseMadeAtt(s[idx('FG')]);
+            const [tpm, tpa] = parseMadeAtt(s[idx('3PT')]);
+            const pts = Number(s[idx('PTS')]) || 0;
+            const reb = Number(s[idx('REB')]) || 0;
+            const ast = Number(s[idx('AST')]) || 0;
+            const stl = Number(s[idx('STL')]) || 0;
+            const blk = Number(s[idx('BLK')]) || 0;
+            const tov = Number(s[idx('TO')]) || 0;
+            const pm = Number(s[idx('+/-')]) || 0;
+            const missed = fga - fgm;
+            const fgPct = fga > 0 ? Math.round((fgm / fga) * 100) : 0;
+            const gameScore = pts + 0.7 * reb + 0.7 * ast + stl + blk - 0.5 * tov;
+
+            players.push({
+              name: ath.athlete.displayName,
+              team: abbr,
+              win: tInfo.win,
+              matchup: `${abbr} ${tInfo.score}-${tInfo.oppScore} ${tInfo.opp}`,
+              pts, reb, ast, stl, blk, tov, pm, fgm, fga, missed, fgPct, tpm, tpa, gameScore
+            });
+          }
+        }
+      }
+
+      currentData = buildRankings(players, document.getElementById('dateInput').value);
+      setStatus(`抓取完成！共解析 ${events.length} 場已結束比賽、${players.length} 名球員。`);
+      render();
+    } catch (err) {
+      console.error(err);
+      setStatus('抓取失敗（可能是網路或瀏覽器擋跨域），建議改用 fetch_nba.py 或點「載入範例資料」。');
+    }
+  }
+
+  async function loadLocalJSON() {
+    try {
+      const res = await fetch('./nba_daily.json');
+      currentData = await res.json();
+      setStatus('已載入本地 nba_daily.json！');
+      render();
+    } catch {
+      setStatus('找不到 nba_daily.json，請先執行 python3 fetch_nba.py。');
+    }
+  }
+
+  function buildRankings(players, dateStr) {
+    const brick = [...players]
+      .filter(p => p.fga >= 10)
+      .sort((a, b) => (b.missed - a.missed) || (a.fgPct - b.fgPct) || (a.pm - b.pm))
+      .slice(0, 3);
+
+    const empty = [...players]
+      .filter(p => !p.win)
+      .sort((a, b) => (b.pts + 0.5*b.reb + 0.5*b.ast) - (a.pts + 0.5*a.reb + 0.5*a.ast))
+      .slice(0, 3);
+
+    const mvp = [...players]
+      .filter(p => p.win)
+      .sort((a, b) => b.gameScore - a.gameScore)
+      .slice(0, 3);
+
+    return { date: dateStr, brick, empty, mvp };
+  }
+
+  function loadDemo() {
+    const demoPlayers = [
+      { name: "Player A (範例)", team: "LAL", win: false, matchup: "LAL 104-126 PHI", pts: 14, reb: 4, ast: 3, pm: -22, fgm: 4, fga: 19, missed: 15, fgPct: 21, tpm: 1, tpa: 9, gameScore: 9 },
+      { name: "Player B (範例)", team: "GSW", win: false, matchup: "GSW 108-115 DEN", pts: 16, reb: 5, ast: 2, pm: -14, fgm: 5, fga: 18, missed: 13, fgPct: 28, tpm: 2, tpa: 10, gameScore: 12 },
+      { name: "Player C (範例)", team: "NYK", win: false, matchup: "NYK 110-118 SAS", pts: 38, reb: 8, ast: 7, pm: -4, fgm: 14, fga: 26, missed: 12, fgPct: 54, tpm: 5, tpa: 11, gameScore: 34 },
+      { name: "Victor Wembanyama", team: "SAS", win: true, matchup: "SAS 118-110 NYK", pts: 40, reb: 13, ast: 4, pm: 16, fgm: 10, fga: 24, missed: 14, fgPct: 42, tpm: 1, tpa: 6, gameScore: 42 },
+      { name: "LeBron James", team: "PHI", win: true, matchup: "PHI 126-104 LAL", pts: 24, reb: 12, ast: 6, pm: 18, fgm: 9, fga: 16, missed: 7, fgPct: 56, tpm: 2, tpa: 5, gameScore: 31 }
+    ];
+    currentData = buildRankings(demoPlayers, "2026-12-26");
+    setStatus('已載入範例資料，你可以直接測試切換榜單與下載 PNG！');
+    render();
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    ['brick', 'empty', 'mvp'].forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+    });
+    render();
+  }
+
+  function render() {
+    if (!currentData) return;
+    document.getElementById('cardDate').textContent = `NBA ${currentData.date}`;
+    const listEl = document.getElementById('rankList');
+    listEl.innerHTML = '';
+
+    const meta = {
+      brick: { title: '🧱 今日打鐵戰犯榜', sub: '出手 ≥ 10 次｜依打鐵數（投籃不進）與命中率排行' },
+      empty: { title: '😭 今日空砍王 Top 3', sub: '輸球方球員｜得分＋籃板助攻綜合貢獻最高' },
+      mvp:   { title: '🔥 今日大腿神人榜', sub: '贏球方球員｜綜合效率值（Game Score）排行' }
+    }[currentTab];
+
+    document.getElementById('cardTitle').textContent = meta.title;
+    document.getElementById('cardSub').textContent = meta.sub;
+
+    const items = currentData[currentTab] || [];
+    items.forEach((p, i) => {
+      const div = document.createElement('div');
+      div.className = `item ${i === 0 ? 'rank-1' : ''}`;
+      const pmStr = p.pm > 0 ? `+${p.pm}` : `${p.pm}`;
+      const bigStat = currentTab === 'brick'
+        ? `${p.missed} 鐵 (${p.fgPct}%)`
+        : `${p.pts} 分`;
+      const detailStat = currentTab === 'brick'
+        ? `投籃 ${p.fgm}-${p.fga}｜正負值 ${pmStr}`
+        : `${p.reb} 籃板 ${p.ast} 助攻｜正負值 ${pmStr}`;
+
+      div.innerHTML = `
+        <div class="player-info">
+          <div class="player-name">
+            <span>#${i + 1} ${p.name}</span>
+            <span class="team-badge">${p.team}</span>
+          </div>
+          <div class="game-meta">${p.matchup}</div>
+        </div>
+        <div class="stat-main">
+          <div class="stat-big">${bigStat}</div>
+          <div class="stat-detail">${detailStat}</div>
+        </div>
+      `;
+      listEl.appendChild(div);
+    });
+
+    // 自動生成 Threads 文案草稿
+    if (items.length > 0) {
+      const top = items[0];
+      let caption = '';
+      if (currentTab === 'brick') {
+        caption = `今天籃框真的被打歪了… ${top.name} 全場 ${top.fgm}-${top.fga}（打鐵 ${top.missed} 次、正負值 ${top.pm > 0 ? '+'+top.pm : top.pm}）直接登頂今日戰犯榜 🧱\n\n有一說一，這場輸球鍋要算他頭上，還是單純手感冰冷而已？`;
+      } else if (currentTab === 'empty') {
+        caption = `今日最悲情空砍王：${top.name} 狂轟 ${top.pts} 分 ${top.reb} 籃板 ${top.ast} 助攻，結果球隊還是輸球 😭\n\n這表現真的盡力了，大家覺得他現在最缺哪種類型的隊友幫忙？`;
+      } else {
+        caption = `今日最強大腿無懸念！${top.name} 繳出 ${top.pts} 分 ${top.reb} 籃板 ${top.ast} 助攻，帶隊拿下勝利 🔥\n\n今天這 3 位上榜的球星，你覺得誰的表現最誇張？`;
+      }
+      document.getElementById('captionBox').value = caption;
+    }
+  }
+
+  async function downloadPNG() {
+    const el = document.getElementById('card-export');
+    const canvas = await html2canvas(el, { scale: 2, backgroundColor: null });
+    const link = document.createElement('a');
+    link.download = `hoopsdaily_${currentTab}_${currentData?.date || 'card'}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  function copyCaption() {
+    const box = document.getElementById('captionBox');
+    box.select();
+    navigator.clipboard.writeText(box.value);
+    setStatus('已複製 Threads 文案草稿！');
+  }
+
+  // 預設先載入範例讓畫面不空白
+  loadDemo();
+</script>
+</body>
+</html>
