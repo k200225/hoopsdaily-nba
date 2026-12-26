@@ -4,7 +4,6 @@ on:
   schedule:
     # 每天台灣時間 14:30 自動執行（UTC 06:30）
     - cron: "30 6 * * *"
-  # 允許在網頁上手動點按鈕測試
   workflow_dispatch:
 
 jobs:
@@ -20,12 +19,14 @@ jobs:
           python-version: "3.11"
 
       - name: Run fetch_nba.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 fetch_nba.py
 
       - name: Commit and push JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add nba_daily.json
-          git diff --staged --quiet || git commit -m "Update NBA daily stats"
+          git add nba_daily.json injury_tracker.json
+          git diff --staged --quiet || git commit -m "Update NBA daily stats & injuries"
           git push
