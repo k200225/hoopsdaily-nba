@@ -32,7 +32,7 @@
     .status { font-size: 12px; color: var(--muted); }
 
     #card-export {
-      width: 450px; min-height: 600px; padding: 26px 24px 20px;
+      width: 450px; min-height: auto; padding: 26px 24px 20px;
       background: linear-gradient(165deg, #0f172a 0%, #172554 55%, #0f172a 100%);
       border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
@@ -184,6 +184,13 @@
   function populateInjuryTeams() {
     const sel = document.getElementById('injuryTeamSelect');
     sel.innerHTML = '';
+
+    // 預設第一項：全聯盟焦點球星傷兵
+    const allOpt = document.createElement('option');
+    allOpt.value = 'ALL_STARS';
+    allOpt.textContent = '🌟 全聯盟焦點球星傷兵 (Top 6)';
+    sel.appendChild(allOpt);
+
     const teams = Object.keys(currentData.injuries || {}).sort();
     teams.forEach(t => {
       const opt = document.createElement('option');
@@ -318,31 +325,60 @@
       return;
     }
 
-    // 5. 傷兵名單（左：人名與傷勢｜右：狀態與預估歸期）
+    // 5. 傷兵名單（支援全聯盟焦點 + 單隊切換 + 動態文案）
     if (currentTab === 'injuries') {
       const teamAbbr = document.getElementById('injuryTeamSelect').value;
-      const items = (currentData.injuries || {})[teamAbbr] || [];
-      document.getElementById('cardTitle').textContent = `🏥 ${tz(teamAbbr)} 傷兵名單`;
-      if (!items.length) {
-        listEl.innerHTML = '<div class="game-row">該隊目前沒有登錄傷兵。</div>';
-      } else {
-        items.slice(0, 6).forEach((p, i) => {
-          const injuryText = p.injury ? `🩹 ${p.injury}` : p.note;
-          const timelineText = p.timeline || '歸期待定';
-          listEl.innerHTML += `
-            <div class="item ${i === 0 ? 'rank-1' : ''}">
-              <div class="player-info">
-                <div class="player-name">${p.name}</div>
-                <div class="game-meta">${injuryText}</div>
-              </div>
-              <div class="stat-main" style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
-                <span class="inj-badge">${p.status}</span>
-                <div class="stat-detail" style="color:#fb923c; font-weight:700;">${timelineText}</div>
-              </div>
-            </div>`;
+      let items = [];
+
+      if (teamAbbr === 'ALL_STARS') {
+        document.getElementById('cardTitle').textContent = '🏥 全聯盟焦點傷兵';
+        Object.entries(currentData.injuries || {}).forEach(([abbr, list]) => {
+          list.forEach(p => items.push({ ...p, teamAbbr: abbr }));
         });
+        items.sort((a, b) => (b.starScore || 0) - (a.starScore || 0));
+      } else {
+        document.getElementById('cardTitle').textContent = `🏥 ${tz(teamAbbr)} 傷兵名單`;
+        items = (currentData.injuries || {})[teamAbbr] || [];
       }
-      document.getElementById('captionBox').value = `${tz(teamAbbr)}最新傷兵狀況整理 🏥\n名單上這幾位主力缺陣影響真的很大，球迷覺得球隊這陣子撐得住嗎？`;
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="game-row">目前沒有登錄傷兵。</div>';
+        document.getElementById('captionBox').value = `${tz(teamAbbr)}目前全員健康，傷兵名單淨空！💪`;
+        return;
+      }
+
+      const displayItems = items.slice(0, 6);
+      displayItems.forEach((p, i) => {
+        const injuryText = p.injury ? `🩹 ${p.injury}` : p.note;
+        const timelineText = p.timeline || '歸期待定';
+        const teamTag = p.teamAbbr ? `<span class="team-badge">${tz(p.teamAbbr)}</span>` : '';
+        listEl.innerHTML += `
+          <div class="item ${i === 0 ? 'rank-1' : ''}">
+            <div class="player-info">
+              <div class="player-name">${p.name} ${teamTag}</div>
+              <div class="game-meta">${injuryText}</div>
+            </div>
+            <div class="stat-main" style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              <span class="inj-badge">${p.status}</span>
+              <div class="stat-detail" style="color:#fb923c; font-weight:700;">${timelineText}</div>
+            </div>
+          </div>`;
+      });
+
+      // 動態組裝 Threads 文案
+      const p1 = displayItems[0];
+      const p2 = displayItems[1];
+      if (teamAbbr === 'ALL_STARS') {
+        const names = displayItems.slice(0, 3).map(p => `${p.name}（${p.injury || p.status}）`).join('、');
+        document.getElementById('captionBox').value =
+          `今日 NBA 焦點球星傷情更新 🏥\n包含 ${names} 等主力目前都掛傷號。\n\n這幾位球星缺陣，你覺得對哪一隊的戰績打擊最大？👇`;
+      } else {
+        const summaryLine = p2
+          ? `焦點是 ${p1.name}（${p1.injury || p1.status}・${p1.timeline || '待觀察'}）與 ${p2.name}（${p2.injury || p2.status}・${p2.timeline || '待觀察'}）。`
+          : `焦點是 ${p1.name}（${p1.injury || p1.status}・${p1.timeline || '待觀察'}）。`;
+        document.getElementById('captionBox').value =
+          `${tz(teamAbbr)}最新傷兵報告 🏥\n目前共有 ${items.length} 人在名單上，${summaryLine}\n\n${tz(teamAbbr)}球迷覺得這波傷兵潮撐得住嗎？留言區聊聊 👇`;
+      }
       return;
     }
 
