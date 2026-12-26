@@ -154,7 +154,7 @@ def fetch_and_curate_news():
     ]
 
 
-def fetch_injuries_with_tracker(today_tw_str):
+def fetch_injuries_with_tracker(today_tw_str, played_today_names):
     tracker_path = "injury_tracker.json"
     tracker = {}
     if os.path.exists(tracker_path):
@@ -173,6 +173,7 @@ def fetch_injuries_with_tracker(today_tw_str):
     new_tracker = {}
     by_team = {}
     flat_for_ai = []
+    played_lower = {name.strip().lower() for name in played_today_names}
 
     for team_block in data.get("injuries", []):
         team_name = team_block.get("displayName", "")
@@ -186,7 +187,13 @@ def fetch_injuries_with_tracker(today_tw_str):
             ath = inj.get("athlete", {})
             if not abbr:
                 abbr = ath.get("team", {}).get("abbreviation", "") or team_name[:3].upper()
-            pid = str(ath.get("id", ath.get("displayName", "")))
+
+            p_name = ath.get("displayName", "")
+            # 防呆：如果該球員今天其實有上場打球，直接過濾掉（避免 ESPN 傷兵表延遲更新）
+            if p_name.strip().lower() in played_lower:
+                continue
+
+            pid = str(ath.get("id", p_name))
             first_seen = tracker.get(pid, today_tw_str)
             new_tracker[pid] = first_seen
             try:
@@ -195,21 +202,30 @@ def fetch_injuries_with_tracker(today_tw_str):
                 days_out = 1
 
             status = inj.get("status", "Out")
-            short_comment = inj.get("shortComment", "") or inj.get("longComment", "")
+            details = inj.get("details", {}) or {}
+            detail_type = details.get("type", "")
+            return_date = details.get("returnDate", "")
+            short_comment = (inj.get("shortComment", "") or inj.get("longComment", "")).strip()
+
+            # 組合完整備註給 AI 參考，避免空字串讓 AI 亂猜
+            combined_note = short_comment
+            if not combined_note and detail_type:
+                combined_note = f"{detail_type} (return: {return_date})" if return_date else detail_type
+
             item = {
                 "id": pid,
-                "name": ath.get("displayName", ""),
+                "name": p_name,
                 "status": status,
                 "daysOut": days_out,
-                "note": short_comment[:120],
+                "note": combined_note[:140],
                 "injury": "",
                 "timeline": "",
                 "starScore": 0,
             }
             team_items.append(item)
-            flat_for_ai.append({"id": pid, "name": item["name"], "status": status, "note": item["note"]})
+            flat_for_ai.append({"id": pid, "name": p_name, "status": status, "note": item["note"]})
 
-        if abbr:
+        if abbr and team_items:
             by_team[abbr] = team_items
 
     with open(tracker_path, "w", encoding="utf-8") as f:
@@ -219,8 +235,8 @@ def fetch_injuries_with_tracker(today_tw_str):
         prompt = f"""你是台灣 NBA 數據編輯。請幫以下傷兵名單整理成極簡繁中資訊：
 1. "star": 球星等級 1~10（巨星 9~10，主力 6~8，替補 1~5）
 2. "zhStatus": 簡短中文狀態（缺陣 / 每日觀察 / 賽季報銷）
-3. "injury": 10字內傷病部位與原因（例如：左腳阿基里斯腱發炎）
-4. "timeline": 12字內預估缺陣或復出時間（例如：10–14 天後重評、預計一月初復出、歸期未定）
+3. "injury": 10字內傷病部位與原因（例如：左腳阿基里斯腱發炎；若 note 完全沒有傷勢資訊請填「待球團更新」，勿編造）
+4. "timeline": 12字內預估缺陣或復出時間（例如：10–14 天後重評、預計一月初復出；若 note 完全沒提時間請填「待評估」）
 
 請回傳 JSON 物件，key 為球員 "id"，value 為 {{"star": int, "zhStatus": str, "injury": str, "timeline": str}}。
 名單：
@@ -352,6 +368,8 @@ def main():
     records = [p for p in players if p["recordTags"]]
     records.sort(key=lambda x: (-len(x["recordTags"]), -x["gameScore"]))
 
+    played_today_names = {p["name"] for p in players}
+
     result = {
         "date": f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}",
         "updatedAtTW": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M"),
@@ -363,7 +381,7 @@ def main():
         "aiRecords": ai_records,
         "news": fetch_and_curate_news(),
         "tomorrow": fetch_tomorrow_schedule(us_date_obj),
-        "injuries": fetch_injuries_with_tracker(today_tw_str),
+        "injuries": fetch_injuries_with_tracker(today_tw_str, played_today_names),
     }
 
     with open("nba_daily.json", "w", encoding="utf-8") as f:
