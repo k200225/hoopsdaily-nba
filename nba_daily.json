@@ -1,65 +1,103 @@
 {
   "date": "2026-12-25",
+  "games": [
+    {
+      "away": "SA",
+      "awayScore": 93,
+      "awayWin": true,
+      "home": "NY",
+      "homeScore": 91,
+      "homeWin": false,
+      "topPlayer": "Victor Wembanyama (41分 13板 0助)"
+    },
+    {
+      "away": "MIA",
+      "awayScore": 85,
+      "awayWin": false,
+      "home": "BOS",
+      "homeScore": 131,
+      "homeWin": true,
+      "topPlayer": "Jayson Tatum (30分 4板 9助)"
+    },
+    {
+      "away": "PHI",
+      "awayScore": 126,
+      "awayWin": true,
+      "home": "LAL",
+      "homeScore": 104,
+      "homeWin": false,
+      "topPlayer": "Tyrese Maxey (29分 4板 4助)"
+    }
+  ],
   "brick": [
     {
-      "name": "Victor Wembanyama",
+      "name": "Dylan Harper",
       "team": "SA",
       "win": true,
       "matchup": "SA 93-91 NY",
-      "pts": 41,
-      "reb": 13,
-      "ast": 0,
-      "stl": 2,
-      "blk": 2,
-      "tov": 4,
-      "pm": 4,
-      "fgm": 10,
-      "fga": 24,
-      "missed": 14,
-      "fgPct": 42,
-      "tpm": 2,
-      "tpa": 6,
-      "gameScore": 52.1
-    },
-    {
-      "name": "Jalen Brunson",
-      "team": "NY",
-      "win": false,
-      "matchup": "NY 91-93 SA",
-      "pts": 32,
-      "reb": 7,
-      "ast": 5,
+      "pts": 4,
+      "reb": 3,
+      "ast": 9,
       "stl": 0,
       "blk": 0,
       "tov": 3,
-      "pm": 5,
-      "fgm": 10,
-      "fga": 23,
-      "missed": 13,
-      "fgPct": 43,
-      "tpm": 1,
-      "tpa": 5,
-      "gameScore": 38.9
+      "pm": -6,
+      "fgm": 2,
+      "fga": 13,
+      "missed": 11,
+      "fgPct": 15,
+      "tpm": 0,
+      "tpa": 4,
+      "ftm": 0,
+      "fta": 2,
+      "gameScore": 10.899999999999999,
+      "recordTags": []
     },
     {
-      "name": "Tyrese Maxey",
-      "team": "PHI",
+      "name": "Devin Vassell",
+      "team": "SA",
       "win": true,
-      "matchup": "PHI 126-104 LAL",
-      "pts": 29,
-      "reb": 4,
-      "ast": 4,
+      "matchup": "SA 93-91 NY",
+      "pts": 15,
+      "reb": 7,
+      "ast": 1,
       "stl": 1,
-      "blk": 2,
-      "tov": 1,
-      "pm": 19,
-      "fgm": 11,
-      "fga": 23,
-      "missed": 12,
-      "fgPct": 48,
+      "blk": 0,
+      "tov": 0,
+      "pm": -2,
+      "fgm": 5,
+      "fga": 16,
+      "missed": 11,
+      "fgPct": 31,
+      "tpm": 3,
+      "tpa": 8,
+      "ftm": 2,
+      "fta": 2,
+      "gameScore": 21.599999999999998,
+      "recordTags": []
+    },
+    {
+      "name": "Paul George",
+      "team": "BOS",
+      "win": true,
+      "matchup": "BOS 131-85 MIA",
+      "pts": 6,
+      "reb": 3,
+      "ast": 2,
+      "stl": 1,
+      "blk": 0,
+      "tov": 2,
+      "pm": 43,
+      "fgm": 2,
+      "fga": 10,
+      "missed": 8,
+      "fgPct": 20,
       "tpm": 2,
       "tpa": 7,
-      "gameScore": 37.1
+      "ftm": 0,
+      "fta": 0,
+      "gameScore": 9.5,
+      "recordTags": []
     }
   ],
   "empty": [
@@ -81,7 +119,10 @@
       "fgPct": 43,
       "tpm": 1,
       "tpa": 5,
-      "gameScore": 38.9
+      "ftm": 11,
+      "fta": 13,
+      "gameScore": 38.9,
+      "recordTags": []
     },
     {
       "name": "Austin Reaves",
@@ -101,7 +142,10 @@
       "fgPct": 39,
       "tpm": 1,
       "tpa": 5,
-      "gameScore": 31.099999999999994
+      "ftm": 10,
+      "fta": 12,
+      "gameScore": 31.099999999999994,
+      "recordTags": []
     },
     {
       "name": "Giannis Antetokounmpo",
@@ -121,7 +165,10 @@
       "fgPct": 47,
       "tpm": 2,
       "tpa": 3,
-      "gameScore": 27.099999999999998
+      "ftm": 5,
+      "fta": 6,
+      "gameScore": 27.099999999999998,
+      "recordTags": []
     }
   ],
   "mvp": [
@@ -143,7 +190,13 @@
       "fgPct": 42,
       "tpm": 2,
       "tpa": 6,
-      "gameScore": 52.1
+      "ftm": 19,
+      "fta": 22,
+      "gameScore": 52.1,
+      "recordTags": [
+        "單場 41 分 13 籃板（40+10 怪物數據）",
+        "單場買到 22 次罰球（命中 19 球）"
+      ]
     },
     {
       "name": "Jayson Tatum",
@@ -163,7 +216,10 @@
       "fgPct": 55,
       "tpm": 5,
       "tpa": 11,
-      "gameScore": 43.599999999999994
+      "ftm": 1,
+      "fta": 2,
+      "gameScore": 43.599999999999994,
+      "recordTags": []
     },
     {
       "name": "Tyrese Maxey",
@@ -183,7 +239,38 @@
       "fgPct": 48,
       "tpm": 2,
       "tpa": 7,
-      "gameScore": 37.1
+      "ftm": 5,
+      "fta": 6,
+      "gameScore": 37.1,
+      "recordTags": []
+    }
+  ],
+  "records": [
+    {
+      "name": "Victor Wembanyama",
+      "team": "SA",
+      "win": true,
+      "matchup": "SA 93-91 NY",
+      "pts": 41,
+      "reb": 13,
+      "ast": 0,
+      "stl": 2,
+      "blk": 2,
+      "tov": 4,
+      "pm": 4,
+      "fgm": 10,
+      "fga": 24,
+      "missed": 14,
+      "fgPct": 42,
+      "tpm": 2,
+      "tpa": 6,
+      "ftm": 19,
+      "fta": 22,
+      "gameScore": 52.1,
+      "recordTags": [
+        "單場 41 分 13 籃板（40+10 怪物數據）",
+        "單場買到 22 次罰球（命中 19 球）"
+      ]
     }
   ]
 }
