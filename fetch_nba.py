@@ -16,15 +16,14 @@ def fetch_json(url):
 
 
 def call_gemini_json(prompt):
-    """呼叫 Gemini 2.5 Flash 並要求回傳純 JSON，失敗時回傳 None"""
+    """呼叫 Gemini 3.5 Flash-Lite 並要求回傳純 JSON，失敗時回傳 None"""
     if not GEMINI_API_KEY:
         print("⚠️ 未偵測到 GEMINI_API_KEY，略過 AI 翻譯與整理。")
         return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.2,
             "responseMimeType": "application/json",
         },
     }
