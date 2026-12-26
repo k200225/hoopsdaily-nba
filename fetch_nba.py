@@ -1,18 +1,51 @@
 import json
+import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+TW_TZ = timezone(timedelta(hours=8))
+
+
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def call_gemini_json(prompt):
+    """呼叫 Gemini 2.5 Flash 並要求回傳純 JSON，失敗時回傳 None"""
+    if not GEMINI_API_KEY:
+        return None
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            text = res["candidates"][0]["content"]["parts"][0]["text"]
+            text = re.sub(r"^```json\s*|\s*```$", "", text.strip())
+            return json.loads(text)
+    except Exception as e:
+        print(f"Gemini API 呼叫略過/失敗: {e}")
+        return None
+
 
 def parse_ma(val):
     if not val or "-" not in val:
         return 0, 0
     m, a = val.split("-")
     return int(m), int(a)
+
 
 def detect_records(p):
     tags = []
@@ -43,18 +76,179 @@ def detect_records(p):
         tags.append(f"{p['ast']} 助攻 0 失誤完美控場")
     return tags
 
+
+def fetch_tomorrow_schedule(us_date_obj):
+    next_day = (us_date_obj + timedelta(days=1)).strftime("%Y%m%d")
+    try:
+        sb = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={next_day}")
+    except Exception:
+        return {"date": "", "games": []}
+
+    schedule = []
+    for ev in sb.get("events", []):
+        comp = ev.get("competitions", [{}])[0]
+        competitors = comp.get("competitors", [])
+        if len(competitors) < 2:
+            continue
+        away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[0])
+        home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[1])
+
+        iso_date = ev.get("date", "")
+        tw_time = "待定"
+        if iso_date:
+            try:
+                dt_utc = datetime.fromisoformat(iso_date.replace("Z", "+00:00"))
+                dt_tw = dt_utc.astimezone(TW_TZ)
+                tw_time = dt_tw.strftime("%m/%d %H:%M")
+            except Exception:
+                pass
+
+        schedule.append({
+            "twTime": tw_time,
+            "away": away["team"]["abbreviation"],
+            "awayRecord": away.get("records", [{}])[0].get("summary", ""),
+            "home": home["team"]["abbreviation"],
+            "homeRecord": home.get("records", [{}])[0].get("summary", ""),
+        })
+    return {
+        "date": f"{next_day[:4]}-{next_day[4:6]}-{next_day[6:]}",
+        "games": schedule,
+    }
+
+
+def fetch_and_curate_news():
+    try:
+        data = fetch_json("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=15")
+    except Exception:
+        return []
+
+    raw_articles = []
+    for a in data.get("articles", [])[:12]:
+        raw_articles.append({
+            "headline": a.get("headline", ""),
+            "description": a.get("description", ""),
+        })
+
+    if not raw_articles:
+        return []
+
+    prompt = f"""你是台灣 NBA 社群小編。請從以下英文 NBA 新聞中，過濾掉無聊的例行官腔，挑出 4 則最有話題性、有趣或關鍵的消息（交易流言、大咖傷病、球星趣聞、衝突或重要里程碑）。
+請回傳 JSON 陣列，每筆格式為：
+{{"tag": "交易/傷病/趣聞/焦點", "title": "18字內吸睛繁中標題", "summary": "45字內繁中重點說明"}}
+
+新聞列表：
+{json.dumps(raw_articles, ensure_ascii=False)}"""
+
+    ai_news = call_gemini_json(prompt)
+    if isinstance(ai_news, list) and ai_news:
+        return ai_news[:5]
+
+    # 沒開 Gemini 時的保底
+    return [{"tag": "外電", "title": a["headline"][:40], "summary": a["description"][:80]} for a in raw_articles[:4]]
+
+
+def fetch_injuries_with_tracker(today_tw_str):
+    tracker_path = "injury_tracker.json"
+    tracker = {}
+    if os.path.exists(tracker_path):
+        try:
+            with open(tracker_path, "r", encoding="utf-8") as f:
+                tracker = json.load(f)
+        except Exception:
+            tracker = {}
+
+    try:
+        data = fetch_json("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries")
+    except Exception:
+        return {}
+
+    today_dt = datetime.strptime(today_tw_str, "%Y-%m-%d")
+    new_tracker = {}
+    by_team = {}
+    flat_for_ai = []
+
+    for team_block in data.get("injuries", []):
+        team_name = team_block.get("displayName", "")
+        inj_list = team_block.get("injuries", [])
+        if not inj_list:
+            continue
+
+        # 從球員資料或隊名推斷縮寫
+        abbr = ""
+        team_items = []
+        for inj in inj_list:
+            ath = inj.get("athlete", {})
+            if not abbr:
+                abbr = ath.get("team", {}).get("abbreviation", "") or team_name[:3].upper()
+            pid = str(ath.get("id", ath.get("displayName", "")))
+            first_seen = tracker.get(pid, today_tw_str)
+            new_tracker[pid] = first_seen
+            try:
+                days_out = (today_dt - datetime.strptime(first_seen, "%Y-%m-%d")).days + 1
+            except Exception:
+                days_out = 1
+
+            status = inj.get("status", "Out")
+            short_comment = inj.get("shortComment", "") or inj.get("longComment", "")
+            item = {
+                "id": pid,
+                "name": ath.get("displayName", ""),
+                "status": status,
+                "daysOut": days_out,
+                "note": short_comment[:120],
+                "starScore": 0,
+            }
+            team_items.append(item)
+            flat_for_ai.append({"id": pid, "name": item["name"], "status": status, "note": item["note"]})
+
+        if abbr:
+            by_team[abbr] = team_items
+
+    # 儲存最新傷兵追蹤天數
+    with open(tracker_path, "w", encoding="utf-8") as f:
+        json.dump(new_tracker, f, ensure_ascii=False, indent=2)
+
+    # 讓 Gemini 批次標記焦點球星分數 (1-10) 並翻成簡短繁中傷勢/歸期
+    if flat_for_ai and GEMINI_API_KEY:
+        prompt = f"""你是台灣 NBA 數據編輯。請幫以下傷兵名單加上：
+1. "star": 知名度與球星等級 1~10（超級巨星如 LeBron/Curry/KD/Embiid/Luka/Wemby/SGA/Jokic 給 9~10，先發主力給 6~8，輪替替補給 1~5）
+2. "zhStatus": 簡短中文狀態（缺陣 / 每日觀察 / 賽季報銷）
+3. "zhNote": 20字內繁中傷勢與預計歸期（例如：左膝痠痛・預計一月初復出）
+
+請回傳 JSON 物件，key 為球員 "id"，value 為 {{"star": int, "zhStatus": str, "zhNote": str}}。
+名單：
+{json.dumps(flat_for_ai[:90], ensure_ascii=False)}"""
+        ai_map = call_gemini_json(prompt)
+        if isinstance(ai_map, dict):
+            for abbr, items in by_team.items():
+                for it in items:
+                    info = ai_map.get(it["id"])
+                    if info:
+                        it["starScore"] = int(info.get("star", 0))
+                        it["status"] = info.get("zhStatus", it["status"])
+                        it["note"] = info.get("zhNote", it["note"])
+                # 焦點球星排最前面，同級按已躺天數降冪
+                items.sort(key=lambda x: (-x["starScore"], -x["daysOut"]))
+
+    return by_team
+
+
 def main():
     if len(sys.argv) > 1:
         date_str = sys.argv[1]
+        us_date_obj = datetime.strptime(date_str, "%Y%m%d")
     else:
-        us_now = datetime.now(timezone.utc) - timedelta(hours=16)
-        date_str = us_now.strftime("%Y%m%d")
+        us_date_obj = datetime.now(timezone.utc) - timedelta(hours=16)
+        date_str = us_date_obj.strftime("%Y%m%d")
+
+    today_tw_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
 
     sb = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={date_str}")
     events = [e for e in sb.get("events", []) if e.get("status", {}).get("type", {}).get("completed")]
 
     players = []
     games = []
+    recap_texts = []
 
     for ev in events:
         summary = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev['id']}")
@@ -62,6 +256,12 @@ def main():
         competitors = comp.get("competitors", [])
         if len(competitors) < 2:
             continue
+
+        # 收集賽後新聞稿給 Gemini 抓破紀錄
+        article = summary.get("article", {})
+        if article.get("headline") or article.get("story"):
+            clean_story = re.sub(r"<[^>]+>", " ", article.get("story", ""))
+            recap_texts.append(f"【{article.get('headline', '')}】{clean_story[:900]}")
 
         away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[0])
         home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[1])
@@ -128,27 +328,43 @@ def main():
             "topPlayer": f"{top_p['name']} ({top_p['pts']}分 {top_p['reb']}板 {top_p['ast']}助)" if top_p else ""
         })
 
-    # 1. 打鐵戰犯：出手>=10、命中率<=38%、得分<25（避免誤傷高分球星）
+    # 讓 Gemini 從賽後報導提煉歷史/生涯破紀錄
+    ai_records = []
+    if recap_texts and GEMINI_API_KEY:
+        recap_prompt = f"""你是台灣 NBA 數據編輯。請閱讀以下今日比賽賽後報導，專門挑出「破紀錄、歷史里程碑、隊史紀錄、生涯新高」的具體事實（如果沒有就回傳空陣列 []）。
+請回傳 JSON 陣列，每筆格式：{{"player": "球員英文名", "team": "球隊縮寫如LAL", "record": "30字內繁中紀錄描述"}}。
+
+賽後報導：
+{chr(10).join(recap_texts)}"""
+        res_rec = call_gemini_json(recap_prompt)
+        if isinstance(res_rec, list):
+            ai_records = res_rec[:4]
+
     brick_pool = [p for p in players if p["fga"] >= 10 and p["fgPct"] <= 38 and p["pts"] < 25]
     if len(brick_pool) < 3:
         brick_pool = [p for p in players if p["fga"] >= 10 and p["fgPct"] <= 42]
 
-    # 2. 紀錄雷達：有觸發特殊紀錄標籤的球員
     records = [p for p in players if p["recordTags"]]
     records.sort(key=lambda x: (-len(x["recordTags"]), -x["gameScore"]))
 
     result = {
         "date": f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}",
+        "updatedAtTW": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M"),
         "games": games,
         "brick": sorted(brick_pool, key=lambda x: (-x["missed"], x["fgPct"], x["pm"]))[:3],
         "empty": sorted([p for p in players if not p["win"]], key=lambda x: -(x["pts"] + 0.5*x["reb"] + 0.5*x["ast"]))[:3],
         "mvp": sorted([p for p in players if p["win"]], key=lambda x: -x["gameScore"])[:3],
         "records": records[:5],
+        "aiRecords": ai_records,
+        "news": fetch_and_curate_news(),
+        "tomorrow": fetch_tomorrow_schedule(us_date_obj),
+        "injuries": fetch_injuries_with_tracker(today_tw_str),
     }
 
     with open("nba_daily.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
-    print(f"已產出 nba_daily.json（{len(games)} 場比賽、{len(players)} 名球員、{len(records)} 筆紀錄）")
+    print(f"V2 更新完成：{len(games)} 場比賽、{len(ai_records)} 筆 AI 紀錄、{len(result['news'])} 則新聞、{len(result['injuries'])} 隊傷兵")
+
 
 if __name__ == "__main__":
     main()
