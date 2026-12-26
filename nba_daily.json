@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updatedAtTW": "2026-12-26 11:51",
+  "updatedAtTW": "2026-12-26 12:13",
   "games": [
     {
       "away": "SA",
@@ -287,8 +287,13 @@
   "news": [
     {
       "tag": "外電",
+      "title": "Thunder beat Timberwolves 114-107 behind",
+      "summary": "— Shai Gilgeous-Alexander had 38 points and seven assists and Jared McCain score"
+    },
+    {
+      "tag": "外電",
       "title": "LeBron James gets mixed reception but re",
-      "summary": "LeBron James reflected on his time in L.A. fondly after his first game against t"
+      "summary": "LeBron James reflected fondly on his time in L.A. after his first game against t"
     },
     {
       "tag": "外電",
@@ -299,11 +304,6 @@
       "tag": "外電",
       "title": "NBA Christmas games: Reasons for hope, c",
       "summary": "'Tis the season for hope. But these 10 contenders also have some coal in their s"
-    },
-    {
-      "tag": "外電",
-      "title": "NBA Christmas Day: LeBron James, Victor ",
-      "summary": "The top fits and looks on the holiday as the NBA plays a loaded five-game slate "
     }
   ],
   "tomorrow": {
@@ -644,6 +644,14 @@
     ],
     "GS": [
       {
+        "id": "Draymond Green",
+        "name": "Draymond Green",
+        "status": "Out",
+        "daysOut": 1,
+        "note": "Green (abdomen) will be available for Friday's game against the Nuggets, Brett Siegel of ClutchPoints.com reports.",
+        "starScore": 0
+      },
+      {
         "id": "De'Anthony Melton",
         "name": "De'Anthony Melton",
         "status": "Out",
@@ -850,25 +858,25 @@
     ],
     "MIN": [
       {
-        "id": "Jaylen Clark",
-        "name": "Jaylen Clark",
-        "status": "Out",
-        "daysOut": 1,
-        "note": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two",
-        "starScore": 0
-      },
-      {
         "id": "Jonathan Kuminga",
         "name": "Jonathan Kuminga",
-        "status": "Out",
+        "status": "Day-To-Day",
         "daysOut": 1,
         "note": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder.",
         "starScore": 0
       },
       {
+        "id": "Jaylen Clark",
+        "name": "Jaylen Clark",
+        "status": "Day-To-Day",
+        "daysOut": 1,
+        "note": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two",
+        "starScore": 0
+      },
+      {
         "id": "Terrence Shannon Jr.",
         "name": "Terrence Shannon Jr.",
-        "status": "Out",
+        "status": "Day-To-Day",
         "daysOut": 1,
         "note": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City.",
         "starScore": 0
@@ -876,7 +884,7 @@
       {
         "id": "Bones Hyland",
         "name": "Bones Hyland",
-        "status": "Out",
+        "status": "Day-To-Day",
         "daysOut": 1,
         "note": "Hyland (right ankle sprain) is out for Friday's game against the Thunder.",
         "starScore": 0
