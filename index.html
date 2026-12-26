@@ -318,7 +318,7 @@
       return;
     }
 
-    // 5. 傷兵名單（條列式：傷勢 + 預估歸期）
+    // 5. 傷兵名單（左：人名與傷勢｜右：狀態與預估歸期）
     if (currentTab === 'injuries') {
       const teamAbbr = document.getElementById('injuryTeamSelect').value;
       const items = (currentData.injuries || {})[teamAbbr] || [];
@@ -327,17 +327,17 @@
         listEl.innerHTML = '<div class="game-row">該隊目前沒有登錄傷兵。</div>';
       } else {
         items.slice(0, 6).forEach((p, i) => {
-          const detailHtml = (p.injury || p.timeline)
-            ? `<div class="game-meta">• 傷勢：${p.injury || '未公佈'}<br>• 預估：${p.timeline || '待觀察'}</div>`
-            : `<div class="game-meta">${p.note}</div>`;
+          const injuryText = p.injury ? `🩹 ${p.injury}` : p.note;
+          const timelineText = p.timeline || '歸期待定';
           listEl.innerHTML += `
             <div class="item ${i === 0 ? 'rank-1' : ''}">
               <div class="player-info">
-                <div class="player-name">${p.name} <span class="inj-badge">${p.status}</span></div>
-                ${detailHtml}
+                <div class="player-name">${p.name}</div>
+                <div class="game-meta">${injuryText}</div>
               </div>
-              <div class="stat-main">
-                <div class="stat-big" style="font-size:15px;">已追蹤 ${p.daysOut} 天</div>
+              <div class="stat-main" style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                <span class="inj-badge">${p.status}</span>
+                <div class="stat-detail" style="color:#fb923c; font-weight:700;">${timelineText}</div>
               </div>
             </div>`;
         });
