@@ -53,7 +53,7 @@
     .player-info { display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .player-name { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .team-badge { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: #334155; color: #f8fafc; }
-    .game-meta { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .game-meta { font-size: 12px; color: var(--muted); line-height: 1.5; }
     .stat-main { text-align: right; white-space: nowrap; }
     .stat-big { font-size: 18px; font-weight: 900; color: var(--orange-light); }
     .stat-detail { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
@@ -245,7 +245,7 @@
       return;
     }
 
-    // 2. 紀錄雷達（AI 賽後稿破紀錄 + 單場稀有數據）
+    // 2. 紀錄雷達
     if (currentTab === 'records') {
       const customText = document.getElementById('customRecordInput').value.trim();
       if (customText) {
@@ -275,15 +275,16 @@
       return;
     }
 
-    // 3. 聯盟焦點新聞
+    // 3. 聯盟焦點新聞（支援點擊開原文）
     if (currentTab === 'news') {
       const news = currentData.news || [];
       if (!news.length) {
         listEl.innerHTML = '<div class="game-row">今日暫無焦點外電整理。</div>';
       } else {
         news.forEach((n, i) => {
+          const clickAttr = n.url ? `onclick="window.open('${n.url}', '_blank')" style="cursor:pointer;"` : '';
           listEl.innerHTML += `
-            <div class="item ${i === 0 ? 'rank-1' : ''}">
+            <div class="item ${i === 0 ? 'rank-1' : ''}" ${clickAttr}>
               <div class="player-info">
                 <div class="player-name"><span class="news-tag">${n.tag}</span> ${n.title}</div>
                 <div class="game-meta">${n.summary}</div>
@@ -317,7 +318,7 @@
       return;
     }
 
-    // 5. 傷兵名單（單一球隊切換）
+    // 5. 傷兵名單（條列式：傷勢 + 預估歸期）
     if (currentTab === 'injuries') {
       const teamAbbr = document.getElementById('injuryTeamSelect').value;
       const items = (currentData.injuries || {})[teamAbbr] || [];
@@ -326,11 +327,14 @@
         listEl.innerHTML = '<div class="game-row">該隊目前沒有登錄傷兵。</div>';
       } else {
         items.slice(0, 6).forEach((p, i) => {
+          const detailHtml = (p.injury || p.timeline)
+            ? `<div class="game-meta">• 傷勢：${p.injury || '未公佈'}<br>• 預估：${p.timeline || '待觀察'}</div>`
+            : `<div class="game-meta">${p.note}</div>`;
           listEl.innerHTML += `
             <div class="item ${i === 0 ? 'rank-1' : ''}">
               <div class="player-info">
                 <div class="player-name">${p.name} <span class="inj-badge">${p.status}</span></div>
-                <div class="game-meta">${p.note}</div>
+                ${detailHtml}
               </div>
               <div class="stat-main">
                 <div class="stat-big" style="font-size:15px;">已追蹤 ${p.daysOut} 天</div>
