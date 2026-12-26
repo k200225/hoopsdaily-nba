@@ -18,6 +18,7 @@ def fetch_json(url):
 def call_gemini_json(prompt):
     """呼叫 Gemini 2.5 Flash 並要求回傳純 JSON，失敗時回傳 None"""
     if not GEMINI_API_KEY:
+        print("⚠️ 未偵測到 GEMINI_API_KEY，略過 AI 翻譯與整理。")
         return None
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     payload = {
@@ -123,10 +124,12 @@ def fetch_and_curate_news():
         return []
 
     raw_articles = []
-    for a in data.get("articles", [])[:12]:
+    for i, a in enumerate(data.get("articles", [])[:12]):
         raw_articles.append({
+            "idx": i,
             "headline": a.get("headline", ""),
             "description": a.get("description", ""),
+            "url": a.get("links", {}).get("web", {}).get("href", ""),
         })
 
     if not raw_articles:
@@ -134,17 +137,22 @@ def fetch_and_curate_news():
 
     prompt = f"""你是台灣 NBA 社群小編。請從以下英文 NBA 新聞中，過濾掉無聊的例行官腔，挑出 4 則最有話題性、有趣或關鍵的消息（交易流言、大咖傷病、球星趣聞、衝突或重要里程碑）。
 請回傳 JSON 陣列，每筆格式為：
-{{"tag": "交易/傷病/趣聞/焦點", "title": "18字內吸睛繁中標題", "summary": "45字內繁中重點說明"}}
+{{"idx": 對應新聞的idx數字, "tag": "交易/傷病/趣聞/焦點", "title": "18字內吸睛繁中標題", "summary": "45字內繁中重點說明"}}
 
 新聞列表：
-{json.dumps(raw_articles, ensure_ascii=False)}"""
+{json.dumps([{k: v for k, v in a.items() if k != "url"} for a in raw_articles], ensure_ascii=False)}"""
 
     ai_news = call_gemini_json(prompt)
     if isinstance(ai_news, list) and ai_news:
+        for n in ai_news:
+            src = next((a for a in raw_articles if a["idx"] == n.get("idx")), None)
+            n["url"] = src["url"] if src else ""
         return ai_news[:5]
 
-    # 沒開 Gemini 時的保底
-    return [{"tag": "外電", "title": a["headline"][:40], "summary": a["description"][:80]} for a in raw_articles[:4]]
+    return [
+        {"tag": "外電", "title": a["headline"][:40], "summary": a["description"][:80], "url": a["url"]}
+        for a in raw_articles[:4]
+    ]
 
 
 def fetch_injuries_with_tracker(today_tw_str):
@@ -173,7 +181,6 @@ def fetch_injuries_with_tracker(today_tw_str):
         if not inj_list:
             continue
 
-        # 從球員資料或隊名推斷縮寫
         abbr = ""
         team_items = []
         for inj in inj_list:
@@ -196,6 +203,8 @@ def fetch_injuries_with_tracker(today_tw_str):
                 "status": status,
                 "daysOut": days_out,
                 "note": short_comment[:120],
+                "injury": "",
+                "timeline": "",
                 "starScore": 0,
             }
             team_items.append(item)
@@ -204,18 +213,17 @@ def fetch_injuries_with_tracker(today_tw_str):
         if abbr:
             by_team[abbr] = team_items
 
-    # 儲存最新傷兵追蹤天數
     with open(tracker_path, "w", encoding="utf-8") as f:
         json.dump(new_tracker, f, ensure_ascii=False, indent=2)
 
-    # 讓 Gemini 批次標記焦點球星分數 (1-10) 並翻成簡短繁中傷勢/歸期
     if flat_for_ai and GEMINI_API_KEY:
-        prompt = f"""你是台灣 NBA 數據編輯。請幫以下傷兵名單加上：
-1. "star": 知名度與球星等級 1~10（超級巨星如 LeBron/Curry/KD/Embiid/Luka/Wemby/SGA/Jokic 給 9~10，先發主力給 6~8，輪替替補給 1~5）
+        prompt = f"""你是台灣 NBA 數據編輯。請幫以下傷兵名單整理成極簡繁中資訊：
+1. "star": 球星等級 1~10（巨星 9~10，主力 6~8，替補 1~5）
 2. "zhStatus": 簡短中文狀態（缺陣 / 每日觀察 / 賽季報銷）
-3. "zhNote": 20字內繁中傷勢與預計歸期（例如：左膝痠痛・預計一月初復出）
+3. "injury": 10字內傷病部位與原因（例如：左腳阿基里斯腱發炎）
+4. "timeline": 12字內預估缺陣或復出時間（例如：10–14 天後重評、預計一月初復出、歸期未定）
 
-請回傳 JSON 物件，key 為球員 "id"，value 為 {{"star": int, "zhStatus": str, "zhNote": str}}。
+請回傳 JSON 物件，key 為球員 "id"，value 為 {{"star": int, "zhStatus": str, "injury": str, "timeline": str}}。
 名單：
 {json.dumps(flat_for_ai[:90], ensure_ascii=False)}"""
         ai_map = call_gemini_json(prompt)
@@ -226,8 +234,8 @@ def fetch_injuries_with_tracker(today_tw_str):
                     if info:
                         it["starScore"] = int(info.get("star", 0))
                         it["status"] = info.get("zhStatus", it["status"])
-                        it["note"] = info.get("zhNote", it["note"])
-                # 焦點球星排最前面，同級按已躺天數降冪
+                        it["injury"] = info.get("injury", "")
+                        it["timeline"] = info.get("timeline", "")
                 items.sort(key=lambda x: (-x["starScore"], -x["daysOut"]))
 
     return by_team
@@ -257,7 +265,6 @@ def main():
         if len(competitors) < 2:
             continue
 
-        # 收集賽後新聞稿給 Gemini 抓破紀錄
         article = summary.get("article", {})
         if article.get("headline") or article.get("story"):
             clean_story = re.sub(r"<[^>]+>", " ", article.get("story", ""))
@@ -328,7 +335,6 @@ def main():
             "topPlayer": f"{top_p['name']} ({top_p['pts']}分 {top_p['reb']}板 {top_p['ast']}助)" if top_p else ""
         })
 
-    # 讓 Gemini 從賽後報導提煉歷史/生涯破紀錄
     ai_records = []
     if recap_texts and GEMINI_API_KEY:
         recap_prompt = f"""你是台灣 NBA 數據編輯。請閱讀以下今日比賽賽後報導，專門挑出「破紀錄、歷史里程碑、隊史紀錄、生涯新高」的具體事實（如果沒有就回傳空陣列 []）。
