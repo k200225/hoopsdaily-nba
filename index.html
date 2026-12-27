@@ -105,7 +105,7 @@
     </div>
     <div class="row">
       <button id="tab-recap" class="active" onclick="switchTab('recap')">📋 今日戰報</button>
-      <button id="tab-brick" onclick="switchTab('brick')">🧱 打鐵戰犯</button>
+      <button id="tab-brick" onclick="switchTab('brick')">🧱 打鐵數據</button>
       <button id="tab-empty" onclick="switchTab('empty')">😭 空砍王</button>
       <button id="tab-mvp" onclick="switchTab('mvp')">🔥 今日大腿</button>
       <button id="tab-records" onclick="switchTab('records')">🏆 紀錄雷達</button>
@@ -218,7 +218,7 @@
 
     const meta = {
       recap:    { title: '📋 今日 NBA 賽果戰報', sub: '已結束場次比分總覽與單場最佳球員' },
-      brick:    { title: '🧱 今日打鐵戰犯榜', sub: '出手 ≥ 10 次且命中率 ≤ 38%｜純數據不誤傷贏球球星' },
+      brick:    { title: '🧱 今日打鐵數據榜', sub: '出手 ≥ 10 次且命中率 ≤ 38%｜純數據客觀呈現' },
       empty:    { title: '😭 今日空砍王 Top 3', sub: '限定輸球方球員｜得分與全能數據最高' },
       mvp:      { title: '🔥 今日大腿神人榜', sub: '限定贏球方球員｜綜合效率值（Game Score）排行' },
       records:  { title: '🏆 今日紀錄與里程碑', sub: '今日焦點爆發・單場稀有數據與紀錄精選' },
@@ -406,7 +406,7 @@
     if (items.length > 0) {
       const top = items[0];
       if (currentTab === 'brick') {
-        document.getElementById('captionBox').value = `今天籃框真的被打歪了… ${top.name}（${tz(top.team)}）全場 ${top.fgm}-${top.fga}、打鐵 ${top.missed} 次（正負值 ${top.pm > 0 ? '+'+top.pm : top.pm}）登頂今日戰犯榜 🧱\n\n這場輸球鍋要算他頭上，還是單純手感冰冷而已？`;
+        document.getElementById('captionBox').value = `今天籃框真的被打歪了… ${top.name}（${tz(top.team)}）全場 ${top.fgm}-${top.fga}、打鐵 ${top.missed} 次（正負值 ${top.pm > 0 ? '+'+top.pm : top.pm}）登頂今日打鐵榜 🧱\n\n這場是單純手感冰冷，還是出手選擇出了問題？`;
       } else if (currentTab === 'empty') {
         document.getElementById('captionBox').value = `今日最悲情空砍王：${top.name}（${tz(top.team)}）狂轟 ${top.pts} 分 ${top.reb} 籃板 ${top.ast} 助攻，結果球隊還是輸球 😭\n\n這表現真的盡力了，大家覺得他現在最缺哪種隊友？`;
       } else {
