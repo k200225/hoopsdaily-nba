@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updatedAtTW": "2026-12-27 15:16",
+  "updatedAtTW": "2026-12-27 15:28",
   "games": [
     {
       "away": "POR",
@@ -348,52 +348,52 @@
     {
       "player": "AJ Dybantsa",
       "team": "WAS",
-      "record": "砍下25分，追平個人生涯得分新高紀錄"
+      "record": "砍下25分，追平個人生涯得分單場新高紀錄"
     },
     {
       "player": "Naz Reid",
       "team": "CHA",
-      "record": "攻下本季新高的31分"
+      "record": "攻下31分，創下個人本季單場得分新高紀錄"
     },
     {
       "player": "Dyson Daniels",
       "team": "ATL",
-      "record": "攻下本季新高的22分"
+      "record": "攻下22分，創下個人本季單場得分新高紀錄"
     },
     {
       "player": "Isaiah Joe",
       "team": "DET",
-      "record": "飆進7記三分球，轟出本季新高28分"
+      "record": "攻下28分，創下個人本季單場得分新高紀錄"
     }
   ],
   "news": [
     {
       "idx": 2,
       "tag": "焦點",
-      "title": "怪物狀元威班亞瑪狂砍41分！率馬刺登頂西區龍頭",
-      "summary": "Wembanyama剛轟下41分，帶領馬刺打出27勝6敗佳績，穩居西區第一寶座，展現恐怖宰制力！",
+      "title": "怪物狀元威廉斑馬狂砍41分！率馬刺登頂西區龍頭",
+      "summary": "Wembanyama剛轟出41分神級表現，狀態火燙準備迎戰老鷹，帶領馬刺以27勝6敗穩居西區第一寶座！",
       "url": "http://www.espn.com/nba/preview?gameId=401910202"
     },
     {
       "idx": 10,
-      "tag": "趣聞",
-      "title": "灰熊客場輕鬆虐快艇！板凳奇兵飆生涯新高23分",
-      "summary": "灰熊作客以122比100輕取快艇！Cam Spencer傳出20分11助攻，Hendricks板凳殺出飆出生涯新高23分。",
-      "url": "http://www.espn.com/nba/recap?gameId=401910194"
-    },
-    {
-      "idx": 9,
       "tag": "焦點",
-      "title": "湖人迎戰灰熊！西區頂尖強權正面神仙打架",
-      "summary": "西區前段班正面交鋒！目前23勝8敗的湖人坐鎮主場，迎戰21勝11敗的強敵灰熊，話題性十足！",
-      "url": "http://www.espn.com/nba/preview?gameId=401910206"
+      "title": "灰熊板凳暴徒狂飆！客場輕鬆擊潰快艇",
+      "summary": "Cam Spencer繳出20分11助攻，板凳奇兵Hendricks更砍下生涯新高23分，率灰熊以122比100大勝快艇。",
+      "url": "http://www.espn.com/nba/recap?gameId=401910194"
     },
     {
       "idx": 6,
       "tag": "傷病",
-      "title": "公鹿客場吞6連敗！戰績低迷陷入開季大低潮",
-      "summary": "公鹿近期客場苦吞6連敗，戰績掉到5勝27敗在東區墊底，球隊狀態拉警報急需尋求突破。",
+      "title": "公鹿客場吞6連敗！戰績慘跌東區墊底",
+      "summary": "公鹿近期深陷客場6連敗泥沼，戰績僅剩5勝27敗，在東區敬陪末座，亟需尋求止血贏球的方法。",
       "url": "http://www.espn.com/nba/preview?gameId=401910199"
+    },
+    {
+      "idx": 5,
+      "tag": "焦點",
+      "title": "鵜鶘苦吞7連敗！持續在西區底部掙扎",
+      "summary": "鵜鶘近期狀態低迷吞下7連敗，戰績下滑至8勝25敗，即將客場面對暴龍，面臨嚴峻的止敗考驗。",
+      "url": "http://www.espn.com/nba/preview?gameId=401910207"
     }
   ],
   "tomorrow": {
@@ -493,7 +493,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 ",
-        "injury": "右小腿拉傷",
+        "injury": "右小腿傷勢",
         "timeline": "10-14天後重評",
         "starScore": 7
       },
@@ -518,6 +518,16 @@
         "starScore": 4
       },
       {
+        "id": "Asa Newell",
+        "name": "Asa Newell",
+        "status": "缺陣",
+        "daysOut": 2,
+        "note": "Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, B",
+        "injury": "左大姆趾蹠板撕裂",
+        "timeline": "約四個月後重評",
+        "starScore": 3
+      },
+      {
         "id": "Mouhamed Gueye",
         "name": "Mouhamed Gueye",
         "status": "缺陣",
@@ -528,23 +538,13 @@
         "starScore": 2
       },
       {
-        "id": "Asa Newell",
-        "name": "Asa Newell",
-        "status": "缺陣",
-        "daysOut": 2,
-        "note": "Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, B",
-        "injury": "左大姆趾蹠板撕裂",
-        "timeline": "大約四個月後重評",
-        "starScore": 2
-      },
-      {
         "id": "Henri Veesaar",
         "name": "Henri Veesaar",
         "status": "賽季報銷",
         "daysOut": 2,
         "note": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",
         "injury": "右膝十字韌帶撕裂",
-        "timeline": "缺席2026-27賽季",
+        "timeline": "2026-27賽季報銷",
         "starScore": 1
       }
     ],
@@ -567,7 +567,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
-        "injury": "右大腿後肌拉傷",
+        "injury": "右大腿拉傷",
         "timeline": "8-10週後重評",
         "starScore": 2
       }
@@ -580,7 +580,7 @@
         "daysOut": 2,
         "note": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports.",
         "injury": "腹股溝拉傷",
-        "timeline": "賽後重新評估",
+        "timeline": "賽后重評",
         "starScore": 7
       },
       {
@@ -609,7 +609,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers.",
-        "injury": "大腿後肌拉傷",
+        "injury": "大腿拉傷",
         "timeline": "待評估",
         "starScore": 2
       }
@@ -621,7 +621,7 @@
         "status": "每日觀察",
         "daysOut": 2,
         "note": "Williams (hamstring) has been ruled out for Saturday's game against Detroit.",
-        "injury": "大腿後肌拉傷",
+        "injury": "大腿拉傷",
         "timeline": "待評估",
         "starScore": 5
       },
@@ -632,7 +632,7 @@
         "daysOut": 2,
         "note": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",
         "injury": "小腿傷勢",
-        "timeline": "一週後重評",
+        "timeline": "一周後重評",
         "starScore": 4
       }
     ],
@@ -644,8 +644,8 @@
         "daysOut": 2,
         "note": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.",
         "injury": "右腳踝傷勢",
-        "timeline": "缺席至少7-10天",
-        "starScore": 3
+        "timeline": "至少缺陣7-10天",
+        "starScore": 2
       },
       {
         "id": "Nae'Qwan Tomlin",
@@ -655,7 +655,7 @@
         "note": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs.",
         "injury": "背部傷勢",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       }
     ],
     "DAL": [
@@ -676,7 +676,7 @@
         "daysOut": 2,
         "note": "Lively (foot) has been cleared for full-contact practices and scrimmages.",
         "injury": "腳部傷勢",
-        "timeline": "已獲准參與對抗訓練",
+        "timeline": "已恢復對抗訓練",
         "starScore": 6
       },
       {
@@ -686,7 +686,7 @@
         "daysOut": 2,
         "note": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports.",
         "injury": "手指傷勢",
-        "timeline": "缺席至少一週",
+        "timeline": "至少缺陣一周",
         "starScore": 6
       },
       {
@@ -707,7 +707,7 @@
         "note": "Lawal (ankle) is out for Saturday's game against the Suns.",
         "injury": "腳踝傷勢",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       }
     ],
     "DEN": [
@@ -717,7 +717,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "DeRozan will be away from the Nuggets while both sides work through a potential separation, Shams Charania of ESPN reports.",
-        "injury": "離隊處理個人事務",
+        "injury": "個人離隊處理",
         "timeline": "待評估",
         "starScore": 8
       },
@@ -749,7 +749,7 @@
         "note": "Jones (thumb) has been ruled out for Friday's game against Golden State.",
         "injury": "拇指傷勢",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       }
     ],
     "DET": [
@@ -760,7 +760,7 @@
         "daysOut": 2,
         "note": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",
         "injury": "膝蓋傷勢",
-        "timeline": "兩週後更新狀態",
+        "timeline": "兩周後更新狀態",
         "starScore": 9
       },
       {
@@ -769,7 +769,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Duren (hamstring) has been ruled out for Saturday's game against the Bulls",
-        "injury": "大腿後肌拉傷",
+        "injury": "大腿拉傷",
         "timeline": "待評估",
         "starScore": 6
       },
@@ -802,7 +802,7 @@
         "daysOut": 2,
         "note": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice",
         "injury": "膝蓋傷勢",
-        "timeline": "逐漸提升訓練強度",
+        "timeline": "逐步增加訓練量",
         "starScore": 9
       },
       {
@@ -811,8 +811,8 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Porzingis announced on his social media that he's stepping away from basketball.",
-        "injury": "暫時離開籃球賽場",
-        "timeline": "無限期缺陣",
+        "injury": "暫時離開球場",
+        "timeline": "待評估",
         "starScore": 8
       },
       {
@@ -832,7 +832,7 @@
         "daysOut": 2,
         "note": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming",
         "injury": "膝蓋傷勢",
-        "timeline": "持續增加訓練量",
+        "timeline": "持續增加訓練",
         "starScore": 4
       }
     ],
@@ -843,7 +843,7 @@
         "status": "每日觀察",
         "daysOut": 2,
         "note": "Smith (ankle) is listed as probable for Sunday's game against the Thunder.",
-        "injury": "腳踝扭傷",
+        "injury": "腳踝傷勢",
         "timeline": "待評估",
         "starScore": 6
       }
@@ -855,18 +855,18 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",
-        "injury": "大腿後肌拉傷",
-        "timeline": "大約三週後重評",
+        "injury": "大腿拉傷",
+        "timeline": "三周後重評",
         "starScore": 9
       },
       {
         "id": "Ben Sheppard",
         "name": "Ben Sheppard",
-        "status": "賽季報銷",
+        "status": "缺陣",
         "daysOut": 2,
         "note": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East",
-        "injury": "左膝半月板撕裂手術",
-        "timeline": "缺席數月",
+        "injury": "左膝半月板撕裂",
+        "timeline": "預計缺陣數月",
         "starScore": 3
       },
       {
@@ -876,7 +876,7 @@
         "daysOut": 2,
         "note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
         "injury": "腳部傷勢",
-        "timeline": "預計缺席10-12週",
+        "timeline": "預計缺陣10-12週",
         "starScore": 2
       }
     ],
@@ -887,7 +887,7 @@
         "status": "每日觀察",
         "daysOut": 2,
         "note": "Garland (ankle) is listed as out for Saturday's game versus Memphis.",
-        "injury": "腳踝扭傷",
+        "injury": "腳踝傷勢",
         "timeline": "待評估",
         "starScore": 8
       },
@@ -898,7 +898,7 @@
         "daysOut": 2,
         "note": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",
         "injury": "膝蓋傷勢",
-        "timeline": "開季無法出賽",
+        "timeline": "開季無法上陣",
         "starScore": 8
       },
       {
@@ -909,7 +909,7 @@
         "note": "Jackson (illness) has been ruled out for Saturday's game against the Grizzlies.",
         "injury": "身體不適",
         "timeline": "待評估",
-        "starScore": 4
+        "starScore": 3
       },
       {
         "id": "Jordan Miller",
@@ -917,7 +917,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic",
-        "injury": "左肩旋轉肌撕裂手術",
+        "injury": "左旋轉肌腱撕裂",
         "timeline": "六個月後重評",
         "starScore": 2
       }
@@ -939,30 +939,30 @@
         "status": "每日觀察",
         "daysOut": 1,
         "note": "Carr (hip) is listed as questionable for Sunday's game against the Grizzlies.",
-        "injury": "髖部傷勢",
+        "injury": "臀部傷勢",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       }
     ],
     "MEM": [
-      {
-        "id": "GG Jackson",
-        "name": "GG Jackson",
-        "status": "缺陣",
-        "daysOut": 2,
-        "note": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re",
-        "injury": "左腳第五蹠骨骨折",
-        "timeline": "預計完全康復",
-        "starScore": 5
-      },
       {
         "id": "Ty Jerome",
         "name": "Ty Jerome",
         "status": "缺陣",
         "daysOut": 2,
         "note": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.",
-        "injury": "右大腿後肌中度拉傷",
-        "timeline": "缺席至少三週",
+        "injury": "右大腿中度拉傷",
+        "timeline": "至少缺陣三周",
+        "starScore": 4
+      },
+      {
+        "id": "GG Jackson",
+        "name": "GG Jackson",
+        "status": "缺陣",
+        "daysOut": 2,
+        "note": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re",
+        "injury": "左足第五蹠骨骨折",
+        "timeline": "預計完全康復",
         "starScore": 4
       },
       {
@@ -981,9 +981,9 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans.",
-        "injury": "大腿後肌拉傷",
+        "injury": "大腿拉傷",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       },
       {
         "id": "Lawson Lovering",
@@ -993,7 +993,7 @@
         "note": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
         "injury": "待球團更新",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       },
       {
         "id": "Richie Saunders",
@@ -1001,7 +1001,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
-        "injury": "簽下雙向合約",
+        "injury": "雙向合約簽署",
         "timeline": "待評估",
         "starScore": 1
       }
@@ -1015,7 +1015,7 @@
         "note": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-1",
         "injury": "右膝MCL扭傷",
         "timeline": "待評估",
-        "starScore": 8
+        "starScore": 7
       },
       {
         "id": "Kyle Kuzma",
@@ -1043,7 +1043,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Jaquez (ankle) has been ruled out for Sunday's game against the Magic.",
-        "injury": "腳踝扭傷",
+        "injury": "腳踝傷勢",
         "timeline": "待評估",
         "starScore": 5
       },
@@ -1063,7 +1063,7 @@
         "status": "每日觀察",
         "daysOut": 1,
         "note": "Ware (hamstring) is listed as questionable for Sunday's game against the Magic.",
-        "injury": "大腿後肌拉傷",
+        "injury": "大腿拉傷",
         "timeline": "待評估",
         "starScore": 3
       }
@@ -1085,7 +1085,7 @@
         "status": "每日觀察",
         "daysOut": 2,
         "note": "Kuminga (foot) is questionable for Sunday's game against Golden State.",
-        "injury": "腳部傷勢",
+        "injury": "足部傷勢",
         "timeline": "待評估",
         "starScore": 6
       },
@@ -1100,16 +1100,6 @@
         "starScore": 6
       },
       {
-        "id": "Bones Hyland",
-        "name": "Bones Hyland",
-        "status": "缺陣",
-        "daysOut": 2,
-        "note": "Hyland (ankle) is listed as out for Sunday's game versus Golden State.",
-        "injury": "腳踝扭傷",
-        "timeline": "待評估",
-        "starScore": 4
-      },
-      {
         "id": "Terrence Shannon Jr.",
         "name": "Terrence Shannon Jr.",
         "status": "缺陣",
@@ -1120,12 +1110,22 @@
         "starScore": 3
       },
       {
+        "id": "Bones Hyland",
+        "name": "Bones Hyland",
+        "status": "缺陣",
+        "daysOut": 2,
+        "note": "Hyland (ankle) is listed as out for Sunday's game versus Golden State.",
+        "injury": "腳踝傷勢",
+        "timeline": "待評估",
+        "starScore": 3
+      },
+      {
         "id": "Jaylen Clark",
         "name": "Jaylen Clark",
         "status": "缺陣",
         "daysOut": 1,
         "note": "Clark (hamstring) has been ruled out for Sunday's game against the Warriors.",
-        "injury": "大腿後肌拉傷",
+        "injury": "大腿拉傷",
         "timeline": "待評估",
         "starScore": 2
       },
@@ -1179,7 +1179,7 @@
         "status": "缺陣",
         "daysOut": 1,
         "note": "Gilgeous-Alexander (ankle) has been ruled out for Sunday's game against the Rockets.",
-        "injury": "腳踝扭傷",
+        "injury": "腳踝傷勢",
         "timeline": "待評估",
         "starScore": 10
       },
@@ -1189,8 +1189,8 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Sl",
-        "injury": "右膝髕腱撕裂",
-        "timeline": "缺席至少8-10週",
+        "injury": "髕腱撕裂",
+        "timeline": "至少缺陣8-10週",
         "starScore": 9
       },
       {
@@ -1199,7 +1199,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",
-        "injury": "腳踝扭傷",
+        "injury": "腳踝傷勢",
         "timeline": "待評估",
         "starScore": 8
       },
@@ -1229,7 +1229,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season,",
-        "injury": "左肩關節唇撕裂手術",
+        "injury": "左肩關節唇撕裂",
         "timeline": "例行賽結束前重評",
         "starScore": 5
       },
@@ -1246,12 +1246,12 @@
       {
         "id": "Ajay Mitchell",
         "name": "Ajay Mitchell",
-        "status": "賽季報銷",
+        "status": "缺陣",
         "daysOut": 2,
         "note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania o",
         "injury": "左膝ACL與MCL撕裂",
         "timeline": "賽季報銷",
-        "starScore": 3
+        "starScore": 2
       },
       {
         "id": "Thomas Sorber",
@@ -1259,9 +1259,9 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expe",
-        "injury": "右膝髕股關節發炎手術",
+        "injury": "右膝髕股關節發炎",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       }
     ],
     "ORL": [
@@ -1271,7 +1271,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Banchero (ankle) has been ruled out for Monday's game against the Kings.",
-        "injury": "腳踝扭傷",
+        "injury": "腳踝傷勢",
         "timeline": "待評估",
         "starScore": 9
       },
@@ -1281,8 +1281,8 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of Orla",
-        "injury": "腳踝扭傷",
-        "timeline": "預計下週重返球場",
+        "injury": "腳踝傷勢",
+        "timeline": "預計下周重返球場",
         "starScore": 8
       },
       {
@@ -1302,7 +1302,7 @@
         "daysOut": 2,
         "note": "Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Beede of the Orlando S",
         "injury": "左胸大肌腱斷裂",
-        "timeline": "缺席剩餘球季",
+        "timeline": "2026-27賽季報銷",
         "starScore": 4
       },
       {
@@ -1313,7 +1313,7 @@
         "note": "Richardson (concussion) has been ruled out for Saturday's game against Toronto.",
         "injury": "腦震盪",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       },
       {
         "id": "Noah Penda",
@@ -1321,9 +1321,9 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.",
-        "injury": "大腿後肌拉傷",
+        "injury": "大腿拉傷",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       },
       {
         "id": "Izaiyah Nelson",
@@ -1331,7 +1331,7 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel re",
-        "injury": "左腳踝二次手術",
+        "injury": "左腳踝二度手術",
         "timeline": "無復出時間表",
         "starScore": 1
       }
@@ -1343,7 +1343,7 @@
         "status": "每日觀察",
         "daysOut": 2,
         "note": "Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers.",
-        "injury": "腳踝扭傷",
+        "injury": "腳踝傷勢",
         "timeline": "待評估",
         "starScore": 10
       },
@@ -1366,7 +1366,7 @@
         "daysOut": 2,
         "note": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports.",
         "injury": "左膝拉傷",
-        "timeline": "每週觀察",
+        "timeline": "每周觀察",
         "starScore": 6
       },
       {
@@ -1375,8 +1375,8 @@
         "status": "缺陣",
         "daysOut": 2,
         "note": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of",
-        "injury": "左肩關節唇撕裂手術",
-        "timeline": "長期缺陣",
+        "injury": "左肩關節唇撕裂",
+        "timeline": "預計長期缺陣",
         "starScore": 6
       },
       {
@@ -1386,7 +1386,7 @@
         "daysOut": 2,
         "note": "Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports.",
         "injury": "左腳踝骨水腫",
-        "timeline": "每週觀察",
+        "timeline": "每周觀察",
         "starScore": 2
       }
     ],
@@ -1398,7 +1398,7 @@
         "daysOut": 2,
         "note": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in",
         "injury": "小腿血栓疑慮",
-        "timeline": "聯盟小組審查中",
+        "timeline": "聯盟健康審查中",
         "starScore": 9
       },
       {
@@ -1408,7 +1408,7 @@
         "daysOut": 2,
         "note": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN.",
         "injury": "膝蓋半月板撕裂",
-        "timeline": "預計缺席六個月",
+        "timeline": "預計缺陣六個月",
         "starScore": 7
       },
       {
@@ -1418,7 +1418,7 @@
         "daysOut": 2,
         "note": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com rep",
         "injury": "左腳踝骨折手術",
-        "timeline": "八週後重評",
+        "timeline": "八周後重評",
         "starScore": 3
       }
     ],
@@ -1431,7 +1431,7 @@
         "note": "Black (ankle) won't play in Sunday's game against the Jazz.",
         "injury": "腳踝傷勢",
         "timeline": "待評估",
-        "starScore": 2
+        "starScore": 1
       },
       {
         "id": "Keegan Murray",
