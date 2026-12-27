@@ -186,7 +186,6 @@
     const sel = document.getElementById('injuryTeamSelect');
     sel.innerHTML = '';
 
-    // 預設第一項：全聯盟焦點球星傷兵
     const allOpt = document.createElement('option');
     allOpt.value = 'ALL_STARS';
     allOpt.textContent = '🌟 全聯盟焦點球星傷兵 (Top 6)';
@@ -326,7 +325,7 @@
       return;
     }
 
-    // 5. 傷兵名單（支援全聯盟焦點 + 單隊切換 + 動態文案）
+    // 5. 傷兵名單（全聯盟焦點 + 單隊切換 + 動態文案）
     if (currentTab === 'injuries') {
       const teamAbbr = document.getElementById('injuryTeamSelect').value;
       let items = [];
@@ -366,7 +365,6 @@
           </div>`;
       });
 
-      // 動態組裝 Threads 文案
       const p1 = displayItems[0];
       const p2 = displayItems[1];
       if (teamAbbr === 'ALL_STARS') {
@@ -419,11 +417,37 @@
 
   async function downloadPNG() {
     const el = document.getElementById('card-export');
+    setStatus('正在產生高畫質圖卡...');
     const canvas = await html2canvas(el, { scale: 2, backgroundColor: null });
-    const link = document.createElement('a');
-    link.download = `hoopsdaily_${currentTab}_${currentData?.date || 'card'}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    const fileName = `hoopsdaily_${currentTab}_${currentData?.date || 'card'}.png`;
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], fileName, { type: 'image/png' });
+
+      // iPhone 優先呼叫原生分享選單（可直接存相簿或發 Threads）
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: '@hoopsdaily.tw 圖卡' });
+          setStatus('已開啟分享選單！');
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            setStatus('已取消分享。');
+            return;
+          }
+        }
+      }
+
+      // Mac 電腦版或不支援分享時，維持直接下載
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = url;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus('圖卡已下載！');
+    }, 'image/png');
   }
 
   function copyCaption() {
