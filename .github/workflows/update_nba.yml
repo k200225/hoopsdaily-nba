@@ -2,10 +2,10 @@ name: Update NBA Daily Data
 
 on:
   schedule:
-    # 台灣時間 07:50、10:50、13:50（避開整點/半點塞車）
+    # 台灣時間 07:50、10:50、14:23（避開整點/半點塞車，並涵蓋西區壓軸場）
     - cron: '50 23 * * *'
     - cron: '50 2 * * *'
-    - cron: '50 5 * * *'
+    - cron: '23 6 * * *'
   workflow_dispatch:
 
 permissions:
