@@ -386,7 +386,12 @@ def main():
 
     with open("nba_daily.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
-    print(f"V2 更新完成：{len(games)} 場比賽、{len(ai_records)} 筆 AI 紀錄、{len(result['news'])} 則新聞、{len(result['injuries'])} 隊傷兵")
+    try:
+        from generate_ai_content import enrich_file
+        enrich_file("nba_daily.json")
+    except Exception as exc:
+        print(f"[V3.1] AI 文案模組未執行，保留 V2 資料：{exc}")
+    print(f"V2/V3.1 更新完成：{len(games)} 場比賽、{len(ai_records)} 筆 AI 紀錄、{len(result['news'])} 則新聞、{len(result['injuries'])} 隊傷兵")
 
 
 if __name__ == "__main__":
