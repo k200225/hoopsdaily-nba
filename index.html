@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@hoopsdaily.tw NBA 戰報與產圖機 V2</title>
+  <title>@hoopsdaily.tw NBA 戰報與產圖機 V3.1</title>
   <link rel="apple-touch-icon" href="icon.PNG?v=3">
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
@@ -100,7 +100,7 @@
 
   <div class="controls">
     <div class="row" style="justify-content: space-between;">
-      <strong>🏀 @hoopsdaily.tw 產圖機 V2</strong>
+      <strong>🏀 @hoopsdaily.tw 產圖機 V3.1</strong>
       <button onclick="loadLocalJSON()">重新讀取 JSON</button>
     </div>
     <div class="row">
@@ -151,6 +151,18 @@
       <button onclick="copyCaption()">複製文案</button>
     </div>
     <textarea id="captionBox"></textarea>
+    <div id="ai-caption-panel" style="margin-top:12px;padding:12px;border:1px solid #334155;border-radius:10px;background:#0b1120;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong>🤖 V3.1 AI 文案中心</strong>
+        <span id="ai-topic-score" style="color:#fb923c;font-weight:800;">尚無 AI 評分</span>
+      </div>
+      <div id="ai-topic-reason" class="status" style="margin:6px 0 10px;">AI 文案會隨每日 JSON 更新；若未設定 Gemini，仍可使用 V2 原本文案。</div>
+      <div class="row">
+        <button type="button" id="ai-style-data" onclick="setAiCaptionStyle('data')">📊 客觀數據</button>
+        <button type="button" id="ai-style-fan" onclick="setAiCaptionStyle('fan')">😂 球迷口吻</button>
+        <button type="button" id="ai-style-debate" onclick="setAiCaptionStyle('debate')">🔥 討論觀點</button>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -414,6 +426,36 @@
       }
     }
   }
+
+  let aiCaptionStyle = 'debate';
+  function setAiCaptionStyle(style) {
+    aiCaptionStyle = style;
+    renderAiCaptionPanel();
+  }
+  function renderAiCaptionPanel() {
+    const ai = currentData && currentData.aiContent && currentData.aiContent.tabs
+      ? currentData.aiContent.tabs[currentTab] : null;
+    const scoreEl = document.getElementById('ai-topic-score');
+    const reasonEl = document.getElementById('ai-topic-reason');
+    ['data', 'fan', 'debate'].forEach(style => {
+      const btn = document.getElementById(`ai-style-${style}`);
+      if (btn) btn.classList.toggle('active', style === aiCaptionStyle);
+    });
+    if (!ai || !ai.captions) {
+      if (scoreEl) scoreEl.textContent = '尚無 AI 評分';
+      if (reasonEl) reasonEl.textContent = '此欄目尚無 AI 文案，或本次 Gemini 生成失敗；目前保留 V2 原本文案。';
+      return;
+    }
+    if (scoreEl) scoreEl.textContent = `話題分數 ${ai.score}/100`;
+    if (reasonEl) reasonEl.textContent = ai.reason || 'AI 已完成內容分析。';
+    const caption = ai.captions[aiCaptionStyle] || ai.captions.data || ai.captions.fan || ai.captions.debate;
+    if (caption) document.getElementById('captionBox').value = caption;
+  }
+  const renderV2 = render;
+  render = function() {
+    renderV2();
+    renderAiCaptionPanel();
+  };
 
   async function downloadPNG() {
     const el = document.getElementById('card-export');
