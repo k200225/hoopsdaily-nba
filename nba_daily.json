@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updatedAtTW": "2027-01-01 11:37",
+  "updatedAtTW": "2027-01-01 14:20",
   "games": [
     {
       "away": "SA",
@@ -64,6 +64,24 @@
       "homeScore": 111,
       "homeWin": false,
       "topPlayer": "Luka Doncic (36分 8板 11助)"
+    },
+    {
+      "away": "MIA",
+      "awayScore": 109,
+      "awayWin": false,
+      "home": "OKC",
+      "homeScore": 114,
+      "homeWin": true,
+      "topPlayer": "Shai Gilgeous-Alexander (40分 2板 7助)"
+    },
+    {
+      "away": "NY",
+      "awayScore": 102,
+      "awayWin": false,
+      "home": "PHX",
+      "homeScore": 121,
+      "homeWin": true,
+      "topPlayer": "Devin Booker (37分 6板 9助)"
     }
   ],
   "brick": [
@@ -91,6 +109,29 @@
       "recordTags": []
     },
     {
+      "name": "Jalen Brunson",
+      "team": "NY",
+      "win": false,
+      "matchup": "NY 102-121 PHX",
+      "pts": 24,
+      "reb": 2,
+      "ast": 6,
+      "stl": 0,
+      "blk": 1,
+      "tov": 2,
+      "pm": -16,
+      "fgm": 8,
+      "fga": 23,
+      "missed": 15,
+      "fgPct": 35,
+      "tpm": 1,
+      "tpa": 5,
+      "ftm": 7,
+      "fta": 9,
+      "gameScore": 29.599999999999998,
+      "recordTags": []
+    },
+    {
       "name": "Tyler Herro",
       "team": "MIL",
       "win": false,
@@ -107,29 +148,6 @@
       "missed": 12,
       "fgPct": 25,
       "tpm": 0,
-      "tpa": 7,
-      "ftm": 5,
-      "fta": 5,
-      "gameScore": 19.299999999999997,
-      "recordTags": []
-    },
-    {
-      "name": "Brandon Miller",
-      "team": "CHA",
-      "win": false,
-      "matchup": "CHA 93-115 SA",
-      "pts": 14,
-      "reb": 7,
-      "ast": 2,
-      "stl": 0,
-      "blk": 0,
-      "tov": 2,
-      "pm": -17,
-      "fgm": 4,
-      "fga": 15,
-      "missed": 11,
-      "fgPct": 27,
-      "tpm": 1,
       "tpa": 7,
       "ftm": 5,
       "fta": 5,
@@ -162,50 +180,52 @@
       "recordTags": []
     },
     {
-      "name": "Zach LaVine",
-      "team": "SAC",
+      "name": "Giannis Antetokounmpo",
+      "team": "MIA",
       "win": false,
-      "matchup": "SAC 105-129 BKN",
-      "pts": 29,
-      "reb": 6,
-      "ast": 1,
-      "stl": 1,
-      "blk": 0,
-      "tov": 2,
-      "pm": -21,
-      "fgm": 11,
-      "fga": 16,
-      "missed": 5,
-      "fgPct": 69,
-      "tpm": 3,
-      "tpa": 7,
-      "ftm": 4,
-      "fta": 4,
-      "gameScore": 33.900000000000006,
+      "matchup": "MIA 109-114 OKC",
+      "pts": 27,
+      "reb": 13,
+      "ast": 8,
+      "stl": 0,
+      "blk": 1,
+      "tov": 5,
+      "pm": -10,
+      "fgm": 8,
+      "fga": 18,
+      "missed": 10,
+      "fgPct": 44,
+      "tpm": 1,
+      "tpa": 2,
+      "ftm": 10,
+      "fta": 16,
+      "gameScore": 40.2,
       "recordTags": []
     },
     {
-      "name": "Jeremiah Fears",
-      "team": "NO",
+      "name": "Karl-Anthony Towns",
+      "team": "NY",
       "win": false,
-      "matchup": "NO 111-116 LAL",
-      "pts": 27,
-      "reb": 6,
-      "ast": 4,
-      "stl": 5,
-      "blk": 0,
-      "tov": 1,
-      "pm": 6,
-      "fgm": 12,
-      "fga": 22,
-      "missed": 10,
-      "fgPct": 55,
-      "tpm": 0,
-      "tpa": 4,
-      "ftm": 3,
-      "fta": 5,
-      "gameScore": 38.5,
-      "recordTags": []
+      "matchup": "NY 102-121 PHX",
+      "pts": 24,
+      "reb": 20,
+      "ast": 3,
+      "stl": 2,
+      "blk": 2,
+      "tov": 6,
+      "pm": -6,
+      "fgm": 6,
+      "fga": 13,
+      "missed": 7,
+      "fgPct": 46,
+      "tpm": 1,
+      "tpa": 2,
+      "ftm": 11,
+      "fta": 11,
+      "gameScore": 41.1,
+      "recordTags": [
+        "單場狂抓 20 顆籃板"
+      ]
     }
   ],
   "mvp": [
@@ -258,26 +278,26 @@
       "recordTags": []
     },
     {
-      "name": "Victor Wembanyama",
-      "team": "SA",
+      "name": "Devin Booker",
+      "team": "PHX",
       "win": true,
-      "matchup": "SA 115-93 CHA",
-      "pts": 31,
-      "reb": 13,
-      "ast": 3,
-      "stl": 1,
-      "blk": 4,
-      "tov": 4,
-      "pm": 21,
+      "matchup": "PHX 121-102 NY",
+      "pts": 37,
+      "reb": 6,
+      "ast": 9,
+      "stl": 0,
+      "blk": 0,
+      "tov": 2,
+      "pm": 19,
       "fgm": 12,
-      "fga": 22,
-      "missed": 10,
-      "fgPct": 55,
-      "tpm": 3,
+      "fga": 24,
+      "missed": 12,
+      "fgPct": 50,
+      "tpm": 2,
       "tpa": 7,
-      "ftm": 4,
-      "fta": 5,
-      "gameScore": 45.2,
+      "ftm": 11,
+      "fta": 12,
+      "gameScore": 46.5,
       "recordTags": []
     }
   ],
@@ -305,6 +325,56 @@
       "gameScore": 50.9,
       "recordTags": [
         "單場轟下 42 分"
+      ]
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "team": "OKC",
+      "win": true,
+      "matchup": "OKC 114-109 MIA",
+      "pts": 40,
+      "reb": 2,
+      "ast": 7,
+      "stl": 1,
+      "blk": 0,
+      "tov": 3,
+      "pm": 9,
+      "fgm": 12,
+      "fga": 30,
+      "missed": 18,
+      "fgPct": 40,
+      "tpm": 2,
+      "tpa": 7,
+      "ftm": 14,
+      "fta": 16,
+      "gameScore": 45.8,
+      "recordTags": [
+        "單場轟下 40 分"
+      ]
+    },
+    {
+      "name": "Karl-Anthony Towns",
+      "team": "NY",
+      "win": false,
+      "matchup": "NY 102-121 PHX",
+      "pts": 24,
+      "reb": 20,
+      "ast": 3,
+      "stl": 2,
+      "blk": 2,
+      "tov": 6,
+      "pm": -6,
+      "fgm": 6,
+      "fga": 13,
+      "missed": 7,
+      "fgPct": 46,
+      "tpm": 1,
+      "tpa": 2,
+      "ftm": 11,
+      "fta": 11,
+      "gameScore": 41.1,
+      "recordTags": [
+        "單場狂抓 20 顆籃板"
       ]
     },
     {
@@ -337,7 +407,7 @@
     {
       "player": "Stephon Castle",
       "team": "SAS",
-      "record": "傳出14次助攻，追平個人生涯單場新高"
+      "record": "單場傳出14次助攻，追平個人生涯新高"
     },
     {
       "player": "Victor Wembanyama",
@@ -347,42 +417,42 @@
     {
       "player": "Donovan Mitchell",
       "team": "CLE",
-      "record": "攻下42分，創下個人本季單場新高"
+      "record": "轟下本季新高的42分"
     },
     {
       "player": "Yanic Konan Niederhauser",
       "team": "LAC",
-      "record": "替補砍下21分，創下個人生涯單場新高"
+      "record": "替補登場攻下生涯新高的21分"
     }
   ],
   "news": [
     {
-      "idx": 5,
+      "idx": 1,
       "tag": "焦點",
-      "title": "勇士老闆宣布將退休嘴綠23號球衣",
-      "summary": "勇士老闆拉寇伯表示永遠感激卓雷蒙·格林貢獻，球團已計劃正式退休他的23號球衣。",
-      "url": "https://www.espn.com/nba/story/_/id/50933236/warriors-plan-retire-draymond-green-no-23-jersey"
+      "title": "惡漢布克狂砍37分！太陽輕鬆擊潰殘陣尼克",
+      "summary": "Devin Booker持續火燙手感轟下37分，率領太陽以121比102輕取人手短缺的尼克。",
+      "url": "http://www.espn.com/nba/recap?gameId=401910234"
     },
     {
-      "idx": 6,
-      "tag": "交易",
-      "title": "波神傳將放棄巫師近2千萬買斷金",
-      "summary": "消息人士透露波爾辛吉斯預計放棄近2千萬美元買斷金，且多支爭冠球隊正密切關注嘴綠動向。",
-      "url": "https://www.espn.com/nba/story/_/id/50933215/kristaps-porzingis-forgo-nearly-20m-buyout-wizards"
+      "idx": 2,
+      "tag": "焦點",
+      "title": "SGA末節獨攬14分！雷霆險勝熱火豪取五連勝",
+      "summary": "Shai Gilgeous-Alexander全場轟下40分，其中14分集中在關鍵第四節，助雷霆以114比109擊退熱火。",
+      "url": "http://www.espn.com/nba/recap?gameId=401910233"
     },
     {
-      "idx": 8,
+      "idx": 3,
       "tag": "焦點",
-      "title": "米契爾轟本季新高42分力退快艇",
-      "summary": "米契爾火力全開狂砍本季新高42分外帶9助攻，帶領克里夫蘭騎士以135比123擊敗快艇。",
-      "url": "http://www.espn.com/nba/recap?gameId=401910228"
+      "title": "唐西奇砍36分11助攻！湖人力退鵜鶘險勝",
+      "summary": "Luka Doncic繳出36分與11助攻的優異表現，率領湖人在驚濤駭浪中以116比111擊敗鵜鶘。",
+      "url": "http://www.espn.com/nba/recap?gameId=401910232"
     },
     {
       "idx": 11,
       "tag": "焦點",
-      "title": "公鹿慘吞12連敗！老鷹8人得分雙位數",
-      "summary": "亞歷山大-沃克三分球7投6中轟下32分，率領老鷹全隊8人得分雙位數，賞給公鹿12連敗。",
-      "url": "http://www.espn.com/nba/recap?gameId=401910227"
+      "title": "勇士老闆致敬！宣告未來將退休嘴綠23號球衣",
+      "summary": "勇士老闆Joe Lacob直言永懷感恩，宣布球隊未來將正式退休Draymond Green的23號球衣。",
+      "url": "https://www.espn.com/nba/story/_/id/50933236/warriors-plan-retire-draymond-green-no-23-jersey"
     }
   ],
   "tomorrow": {
@@ -450,14 +520,14 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad",
-        "injury": "左阿基里斯腱發炎",
+        "injury": "左阿基里斯腱炎",
         "timeline": "7至10天後重評",
         "starScore": 5
       },
       {
         "id": "Jock Landale",
         "name": "Jock Landale",
-        "status": "每日觀察",
+        "status": "缺陣",
         "daysOut": 1,
         "note": "Landale (knee) has been ruled out for Thursday's game against the Bucks.",
         "injury": "右膝受傷",
@@ -470,8 +540,8 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports.",
-        "injury": "右腳受傷",
-        "timeline": "約兩週後重評",
+        "injury": "腳部受傷",
+        "timeline": "兩週後重新評估",
         "starScore": 3
       },
       {
@@ -480,9 +550,9 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, B",
-        "injury": "左大腳趾足底板撕裂",
+        "injury": "左大腳趾蹠板撕裂",
         "timeline": "約四個月後重評",
-        "starScore": 3
+        "starScore": 2
       },
       {
         "id": "Henri Veesaar",
@@ -491,7 +561,7 @@
         "daysOut": 7,
         "note": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",
         "injury": "右膝十字韌帶撕裂",
-        "timeline": "缺席2026-27賽季",
+        "timeline": "預計缺席2026-27賽季",
         "starScore": 1
       }
     ],
@@ -547,7 +617,7 @@
         "daysOut": 7,
         "note": "White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",
         "injury": "腹股溝拉傷",
-        "timeline": "兩週後重評",
+        "timeline": "兩週後重新評估",
         "starScore": 7
       },
       {
@@ -566,7 +636,7 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte.",
-        "injury": "大腿拉傷",
+        "injury": "腿筋受傷",
         "timeline": "待評估",
         "starScore": 3
       }
@@ -579,7 +649,7 @@
         "daysOut": 7,
         "note": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",
         "injury": "小腿受傷",
-        "timeline": "一週後重評",
+        "timeline": "一週後重新評估",
         "starScore": 5
       },
       {
@@ -627,22 +697,12 @@
         "starScore": 9
       },
       {
-        "id": "Cooper Flagg",
-        "name": "Cooper Flagg",
-        "status": "每日觀察",
-        "daysOut": 2,
-        "note": "Flagg (arm) is listed as doubtful for Friday's game against the Rockets.",
-        "injury": "手臂受傷",
-        "timeline": "待評估",
-        "starScore": 9
-      },
-      {
         "id": "Dereck Lively II",
         "name": "Dereck Lively II",
         "status": "缺陣",
         "daysOut": 7,
         "note": "Dallas recalled Lively (foot) from the G League's Texas Legends on Wednesday.",
-        "injury": "足部受傷",
+        "injury": "腳部受傷",
         "timeline": "待評估",
         "starScore": 7
       },
@@ -655,6 +715,16 @@
         "injury": "手指受傷",
         "timeline": "待評估",
         "starScore": 7
+      },
+      {
+        "id": "Cooper Flagg",
+        "name": "Cooper Flagg",
+        "status": "每日觀察",
+        "daysOut": 2,
+        "note": "Flagg (arm) is listed as doubtful for Friday's game against the Rockets.",
+        "injury": "手臂受傷",
+        "timeline": "待評估",
+        "starScore": 6
       },
       {
         "id": "Caleb Martin",
@@ -704,19 +774,19 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Hachimura (illness) is out for Thursday's game against Minnesota, per Harrison Wind of TheDNVR.com.",
-        "injury": "生病",
+        "injury": "身體不適",
         "timeline": "待評估",
         "starScore": 6
       },
       {
         "id": "Derrick Jones Jr.",
         "name": "Derrick Jones Jr.",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 3,
         "note": "Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com.",
         "injury": "右內收肌拉傷",
         "timeline": "待評估",
-        "starScore": 6
+        "starScore": 5
       },
       {
         "id": "Trevon Brazile",
@@ -747,7 +817,7 @@
         "daysOut": 7,
         "note": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",
         "injury": "膝蓋受傷",
-        "timeline": "兩週後更新",
+        "timeline": "兩週後更新狀態",
         "starScore": 9
       },
       {
@@ -757,7 +827,7 @@
         "daysOut": 5,
         "note": "Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (ankle) will need more time before returning, Hunter Patterson of The Ath",
         "injury": "腳踝受傷",
-        "timeline": "待評估",
+        "timeline": "需要更多時間",
         "starScore": 7
       },
       {
@@ -789,18 +859,8 @@
         "daysOut": 4,
         "note": "Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a \"possibility\" that he could return for Saturday's game versus the Nets",
         "injury": "膝蓋受傷",
-        "timeline": "有機會下場復出",
+        "timeline": "可能下一場復出",
         "starScore": 10
-      },
-      {
-        "id": "Jimmy Butler III",
-        "name": "Jimmy Butler III",
-        "status": "缺陣",
-        "daysOut": 7,
-        "note": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice",
-        "injury": "膝蓋受傷",
-        "timeline": "待評估",
-        "starScore": 9
       },
       {
         "id": "Anthony Davis",
@@ -810,6 +870,16 @@
         "note": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports.",
         "injury": "交易等待中",
         "timeline": "待評估",
+        "starScore": 10
+      },
+      {
+        "id": "Jimmy Butler III",
+        "name": "Jimmy Butler III",
+        "status": "缺陣",
+        "daysOut": 7,
+        "note": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice",
+        "injury": "膝蓋受傷",
+        "timeline": "逐漸增加訓練量",
         "starScore": 9
       },
       {
@@ -829,7 +899,7 @@
         "daysOut": 1,
         "note": "Podziemski is expected to miss at least two weeks after being diagnosed with an oblique strain, per Shams Charania of ESPN.",
         "injury": "腹斜肌拉傷",
-        "timeline": "至少缺席兩週",
+        "timeline": "至少缺陣兩週",
         "starScore": 6
       },
       {
@@ -872,7 +942,7 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",
-        "injury": "大腿拉傷",
+        "injury": "腿筋受傷",
         "timeline": "約三週後重評",
         "starScore": 9
       },
@@ -883,7 +953,7 @@
         "daysOut": 7,
         "note": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East",
         "injury": "左膝半月板撕裂",
-        "timeline": "缺席數月",
+        "timeline": "預計缺席數月",
         "starScore": 4
       },
       {
@@ -892,7 +962,7 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Jackson, who's been sidelined since Dec. 4 with a Jones fracture in his left foot, has developed a blood clot in the same calf, Dustin Dopir",
-        "injury": "左腳瓊斯骨折及小腿血栓",
+        "injury": "左腳瓊斯骨折及血栓",
         "timeline": "待評估",
         "starScore": 3
       }
@@ -905,7 +975,7 @@
         "daysOut": 7,
         "note": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",
         "injury": "膝蓋受傷",
-        "timeline": "開季無法出賽",
+        "timeline": "開季無法準備好",
         "starScore": 8
       },
       {
@@ -914,7 +984,7 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic",
-        "injury": "左旋轉肌腱撕裂",
+        "injury": "左肩旋轉肌撕裂",
         "timeline": "六個月後重評",
         "starScore": 3
       },
@@ -924,7 +994,7 @@
         "status": "每日觀察",
         "daysOut": 2,
         "note": "Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Clevel",
-        "injury": "右足部傷勢管理",
+        "injury": "右腳管理傷勢",
         "timeline": "待評估",
         "starScore": 2
       }
@@ -936,7 +1006,7 @@
         "status": "缺陣",
         "daysOut": 1,
         "note": "Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports.",
-        "injury": "生病",
+        "injury": "身體不適",
         "timeline": "待評估",
         "starScore": 7
       },
@@ -953,23 +1023,23 @@
     ],
     "MEM": [
       {
-        "id": "Ty Jerome",
-        "name": "Ty Jerome",
-        "status": "缺陣",
-        "daysOut": 7,
-        "note": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.",
-        "injury": "右大腿中度拉傷",
-        "timeline": "至少缺席三週",
-        "starScore": 5
-      },
-      {
         "id": "GG Jackson",
         "name": "GG Jackson",
         "status": "缺陣",
         "daysOut": 7,
         "note": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re",
         "injury": "左腳第五蹠骨骨折",
-        "timeline": "待評估",
+        "timeline": "預計完全康復重評",
+        "starScore": 6
+      },
+      {
+        "id": "Ty Jerome",
+        "name": "Ty Jerome",
+        "status": "缺陣",
+        "daysOut": 7,
+        "note": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.",
+        "injury": "右腿筋中度拉傷",
+        "timeline": "至少缺陣三週",
         "starScore": 5
       },
       {
@@ -998,7 +1068,7 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans.",
-        "injury": "大腿拉傷",
+        "injury": "腿筋拉傷",
         "timeline": "待評估",
         "starScore": 2
       },
@@ -1027,10 +1097,10 @@
       {
         "id": "Tim Hardaway Jr.",
         "name": "Tim Hardaway Jr.",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 1,
         "note": "Hardaway (illness) is listed as out for Thursday's game versus the Thunder.",
-        "injury": "生病",
+        "injury": "身體不適",
         "timeline": "待評估",
         "starScore": 6
       }
@@ -1052,7 +1122,7 @@
         "status": "缺陣",
         "daysOut": 6,
         "note": "Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.",
-        "injury": "右腹外斜肌拉傷",
+        "injury": "右腹斜肌拉傷",
         "timeline": "待評估",
         "starScore": 7
       },
@@ -1095,7 +1165,7 @@
         "daysOut": 4,
         "note": "Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN.",
         "injury": "右肩AC關節扭傷",
-        "timeline": "預計缺席3-4週",
+        "timeline": "預計缺陣三至四周",
         "starScore": 7
       },
       {
@@ -1116,7 +1186,7 @@
         "note": "Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",
         "injury": "手腕受傷",
         "timeline": "待評估",
-        "starScore": 5
+        "starScore": 4
       },
       {
         "id": "Jaylen Clark",
@@ -1124,7 +1194,7 @@
         "status": "缺陣",
         "daysOut": 6,
         "note": "Clark (hamstring) is out for Thursday's game against Denver.",
-        "injury": "大腿拉傷",
+        "injury": "腿筋受傷",
         "timeline": "待評估",
         "starScore": 3
       },
@@ -1143,7 +1213,7 @@
       {
         "id": "Zion Williamson",
         "name": "Zion Williamson",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 1,
         "note": "Williamson (lower back pain) is out for Thursday's game against the Lakers.",
         "injury": "下背痛",
@@ -1153,17 +1223,17 @@
       {
         "id": "Michael Porter Jr.",
         "name": "Michael Porter Jr.",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 2,
         "note": "Porter (illness) has been ruled out for Thursday's game against the Lakers.",
-        "injury": "生病",
+        "injury": "身體不適",
         "timeline": "待評估",
         "starScore": 8
       },
       {
         "id": "Herbert Jones",
         "name": "Herbert Jones",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 1,
         "note": "Jones (ankle) has been ruled out for Thursday's game against the Lakers.",
         "injury": "腳踝受傷",
@@ -1175,7 +1245,7 @@
       {
         "id": "OG Anunoby",
         "name": "OG Anunoby",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 1,
         "note": "Anunoby (left toe sprain) is out for Thursday's game against the Suns.",
         "injury": "左腳趾扭傷",
@@ -1189,13 +1259,13 @@
         "daysOut": 7,
         "note": "McBride (groin) will not travel with the Knicks for the entirety of an upcoming six-game road trip, Stefan Bondy of The New York Post report",
         "injury": "腹股溝受傷",
-        "timeline": "客場之旅全缺席",
+        "timeline": "缺席六場客場之旅",
         "starScore": 5
       },
       {
         "id": "Landry Shamet",
         "name": "Landry Shamet",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 1,
         "note": "Shamet (calf) has been ruled out for Thursday's game at Phoenix.",
         "injury": "小腿受傷",
@@ -1242,7 +1312,7 @@
         "note": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",
         "injury": "腳踝受傷",
         "timeline": "待評估",
-        "starScore": 9
+        "starScore": 8
       },
       {
         "id": "Cason Wallace",
@@ -1250,7 +1320,7 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season,",
-        "injury": "左肩關節唇撕裂",
+        "injury": "左肩盂唇撕裂",
         "timeline": "例行賽結束前重評",
         "starScore": 6
       },
@@ -1261,7 +1331,7 @@
         "daysOut": 7,
         "note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania o",
         "injury": "左膝ACL與MCL撕裂",
-        "timeline": "缺席剩餘賽季",
+        "timeline": "賽季報銷",
         "starScore": 4
       },
       {
@@ -1277,6 +1347,16 @@
     ],
     "ORL": [
       {
+        "id": "Franz Wagner",
+        "name": "Franz Wagner",
+        "status": "缺陣",
+        "daysOut": 7,
+        "note": "Wagner (ankle) is out for Thursday's game against the Pacers.",
+        "injury": "腳踝受傷",
+        "timeline": "待評估",
+        "starScore": 9
+      },
+      {
         "id": "Paolo Banchero",
         "name": "Paolo Banchero",
         "status": "缺陣",
@@ -1285,16 +1365,6 @@
         "injury": "腳踝受傷",
         "timeline": "待評估",
         "starScore": 9
-      },
-      {
-        "id": "Franz Wagner",
-        "name": "Franz Wagner",
-        "status": "缺陣",
-        "daysOut": 7,
-        "note": "Wagner (ankle) is out for Thursday's game against the Pacers.",
-        "injury": "腳踝受傷",
-        "timeline": "待評估",
-        "starScore": 8
       },
       {
         "id": "Jonathan Isaac",
@@ -1312,8 +1382,8 @@
         "status": "賽季報銷",
         "daysOut": 7,
         "note": "Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Beede of the Orlando S",
-        "injury": "左胸大肌腱斷裂",
-        "timeline": "缺席剩餘賽季",
+        "injury": "左胸肌腱斷裂",
+        "timeline": "2026-27賽季報銷",
         "starScore": 5
       },
       {
@@ -1322,7 +1392,7 @@
         "status": "缺陣",
         "daysOut": 7,
         "note": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic on Tuesday.",
-        "injury": "大腿拉傷",
+        "injury": "腿筋受傷",
         "timeline": "待評估",
         "starScore": 2
       },
@@ -1333,7 +1403,7 @@
         "daysOut": 7,
         "note": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel re",
         "injury": "左腳踝手術",
-        "timeline": "無復出時間表",
+        "timeline": "目前無復出時間表",
         "starScore": 2
       }
     ],
@@ -1346,7 +1416,17 @@
         "note": "Caldwell-Pope (toe) is listed as questionable for Friday's game against the Bucks.",
         "injury": "腳趾受傷",
         "timeline": "待評估",
-        "starScore": 7
+        "starScore": 6
+      },
+      {
+        "id": "VJ Edgecombe",
+        "name": "VJ Edgecombe",
+        "status": "每日觀察",
+        "daysOut": 1,
+        "note": "Edgecombe (lumbar spine contusion) is questionable for Friday's game in Milwaukee, Austin Krell of Vertical 76 reports.",
+        "injury": "腰椎挫傷",
+        "timeline": "待評估",
+        "starScore": 5
       },
       {
         "id": "Ariel Hukporti",
@@ -1357,26 +1437,16 @@
         "injury": "右阿基里斯腱斷裂",
         "timeline": "賽季報銷",
         "starScore": 4
-      },
-      {
-        "id": "VJ Edgecombe",
-        "name": "VJ Edgecombe",
-        "status": "每日觀察",
-        "daysOut": 1,
-        "note": "Edgecombe (lumbar spine contusion) is questionable for Friday's game in Milwaukee, Austin Krell of Vertical 76 reports.",
-        "injury": "腰椎挫傷",
-        "timeline": "待評估",
-        "starScore": 4
       }
     ],
     "PHX": [
       {
         "id": "Dejounte Murray",
         "name": "Dejounte Murray",
-        "status": "缺陣",
+        "status": "每日觀察",
         "daysOut": 1,
         "note": "Murray (illness) is listed as out for Thursday's game versus New York, Duane Rankin of The Arizona Republic reports.",
-        "injury": "生病",
+        "injury": "身體不適",
         "timeline": "待評估",
         "starScore": 8
       },
@@ -1467,7 +1537,7 @@
       {
         "id": "De'Andre Hunter",
         "name": "De'Andre Hunter",
-        "status": "Out",
+        "status": "Day-To-Day",
         "daysOut": 2,
         "note": "Hunter (right hip soreness) is out for Thursday's game against the Nets.",
         "injury": "",
@@ -1747,69 +1817,78 @@
   "aiContent": {
     "version": 1,
     "model": "gemini-3.5-flash-lite",
-    "generatedAt": "2027-01-01 11:37",
+    "generatedAt": "2027-01-01 14:20",
     "tabs": {
+      "recap": {
+        "score": 90,
+        "reason": "多場精彩對決，球星紛紛繳出飆分秀。",
+        "captions": {
+          "data": "今日 NBA 賽事競爭激烈，其中布克砍下37分率領太陽以121比102擊退尼克，SGA則轟下40分並在第四節獨攬14分，助雷霆以114比109險勝熱火，唐西奇也有36分與11助攻帶領湖人以116比111力退鵜鶘。大家覺得今天哪場比賽的決勝期最讓人緊張？",
+          "fan": "今天球星真的都在神仙打架耶！布克轟37分、SGA拿40分，還有唐西奇的36分11助攻，看他們飆分真的是超過癮的啦！你們今天最想回味哪一位球星的神級表現？",
+          "debate": "今天幾場強隊對決的關鍵時刻，球星的接管能力成為勝負分水嶺。雷霆靠著 SGA 末節的高效發揮收下勝利，太陽也輕取對手。大家覺得球隊在決勝期時，應該把球權全權交給得分爆發力最強的球星嗎？"
+        }
+      },
       "brick": {
         "score": 85,
-        "reason": "多位球員本場比賽出手次數偏多但命中率偏低",
+        "reason": "多位球員今日出手次數偏高但命中率偏低。",
         "captions": {
-          "data": "今日比賽中，LaMelo Ball 雖攻下 23 分，但全場 24 次出手僅中 8 球，命中率為 33%；Tyler Herro 16投4中，命中率僅 25%；Brandon Miller 15投4中，命中率為 27%。",
-          "fan": "看了今天的數據表真的有點替他們揑把冷汗，出手很多次但球就是不肯乖乖掉進籃框裡，鐵支打得直作響，大家覺得下一場他們的準星能調回來嗎？",
-          "debate": "球隊落敗時外線和單打機會往往得由核心扛下，這些大量出手背後究竟是戰術需要還是手感真的太冰，大家怎麼看這種頻繁打鐵的狀況？"
+          "data": "從今日的比賽數據來看，部分球員在場上獲得大量出手機會但命中率不佳。其中 LaMelo Ball 全場出手24次進8球攻下23分，Jalen Brunson 23投8中得到24分，Tyler Herro 則是16投4中進帳13分。大家認為球員在手感不順時，該如何調整出手選擇？",
+          "fan": "看數據真的會為他們的出手感到有點心疼，球場上就是這樣，手感冷的時候怎麼投怎麼不進。希望他們下一場能趕快找回準星，大家覺得投不進的時候要繼續投來找手感嗎？",
+          "debate": "球隊在落後或主力手感不佳時，往往需要有人跳出來止血。今日 LaMelo Ball 與 Jalen Brunson 都承擔了大量的進攻責任，但命中率受到限制。大家覺得當主將手感冰冷時，教練團是否應該減少他們的戰術權重？"
         }
       },
       "empty": {
-        "score": 88,
-        "reason": "球員個人數據亮眼但所屬球隊仍吞下敗仗",
+        "score": 85,
+        "reason": "球員個人數據亮眼無奈球隊吞敗。",
         "captions": {
-          "data": "今日賽事中出現幾場空砍表現，Kel'el Ware 攻下 29 分 13 籃板 4 助攻但公鹿落敗；Zach LaVine 拿下 29 分 6 籃板仍不敵籃網；Jeremiah Fears 貢獻 27 分 6 籃板 5 抄截但鵜鶘飲恨。",
-          "fan": "看到這數據真的替這些球員感到無奈，自己一個人打得這麼辛苦，攻下高分還交出全能數據，結果球隊還是贏不了，大家覺得少幫手的主因是什麼？",
-          "debate": "球隊輸球時，繳出頂級個人數據的球員是否該承擔更多責任，還是其他隊友必須分擔壓力，大家對於這種空砍表現有什麼看法？"
+          "data": "今日部分球員繳出優異的個人數據，但所屬球隊未能贏得比賽。MIL 的 Kel'el Ware 攻下29分13籃板4助攻，Giannis Antetokounmpo 拿下27分13籃板8助攻，Karl-Anthony Towns 抓下20顆籃板並得到24分。大家覺得要如何幫助這些數據出色的球員把好表現轉化為勝利？",
+          "fan": "看到自己支持的球星數據拿超好看，結果球隊還是輸球，真的會替他們覺得有點無奈和孤單。籃球果然還是團隊運動啊！大家有沒有過支持的球員砍高分卻吞敗的經驗？",
+          "debate": "球員在攻守兩端扛下重任卻依然吞敗，往往突顯出陣容深度或防守端的問題。以 Karl-Anthony Towns 抓下20個籃板為例，球隊內線雖然有貢獻，但整體攻守協調仍有不足。大家認為球隊該如何解決球星空砍的窘境？"
         }
       },
       "mvp": {
         "score": 92,
-        "reason": "球星單場繳出宰制級數據並帶領球隊拿下勝利",
+        "reason": "球星單場神勇發揮率隊拿下勝利。",
         "captions": {
-          "data": "今日最佳表現球星中，Donovan Mitchell 狂砍 42 分 3 籃板 9 助攻帶領騎士擊敗快艇；Luka Doncic 拿下 36 分 8 籃板 11 助攻率湖人取勝；Victor Wembanyama 貢獻 31 分 13 籃板 4 火鍋助馬刺勝出。",
-          "fan": "今天的神仙打架真的太精彩了啦！看他們在場上無所不能的表現超過癮，大家覺得今天這幾位球星裡誰的宰制力最強？",
-          "debate": "面對膠著戰局，球星的個人發揮往往是勝負分水嶺，今天這幾位MVP級的表現，你認為誰對球隊的影響力最不可或缺？"
+          "data": "今日賽場上有多位球星繳出宰制級表現，Donovan Mitchell 轟下本季新高42分外帶9助攻，率領騎士以135比123擊敗快艇；Luka Doncic 攻下36分8籃板11助攻助湖人獲勝；Devin Booker 砍下37分6籃板9助攻助太陽取勝。大家認為今天誰的整體影響力最為全面？",
+          "fan": "今天的球星真的太神啦！米契爾直接飆破40分，唐西奇跟布克也都繳出準大三元或超高得分的數據，看他們打球真的就是視覺享受。你們覺得今天這幾位MVP級表現誰最讓人驚艷？",
+          "debate": "在球隊需要有人挺身而出的時候，頂級球星的價值就在此展現。Mitchell 用42分帶領騎士拿下勝利，Doncic 與 Booker 也都展現出色的得分與組織能力。大家覺得在競爭激烈的賽季中，球星的穩定輸出是否是球隊贏球的絕對關鍵？"
         }
       },
       "records": {
-        "score": 90,
-        "reason": "球員在單場比賽中創下亮眼的數據紀錄",
+        "score": 88,
+        "reason": "球員創造多項亮眼數據與個人紀錄。",
         "captions": {
-          "data": "今日創下特殊數據的球員包含騎士 Donovan Mitchell 單場轟下 42 分，以及老鷹 Dyson Daniels 單場送出 7 次抄截。",
-          "fan": "能看到球員在場上飆高分還能單場抓到這麼多次抄截真的太神了，防守跟進攻兩端都有精彩演出，大家覺得今天這兩個紀錄哪個更難達成？",
-          "debate": "單場飆高分跟單場多次抄截，哪一種數據更能直接左右一場比賽的勝負走向，大家心目中比較欣賞哪一種球風？"
+          "data": "今日賽事中有球員締造了特別的數據里程碑。Donovan Mitchell 單場轟下42分，Shai Gilgeous-Alexander 砍下40分，Karl-Anthony Towns 單場狂抓20顆籃板，Dyson Daniels 則是單場送出7次抄截。大家對哪一項數據表現印象最深刻？",
+          "fan": "今天可以看到40分以上的飆分秀，還有單場抓20個籃板跟單場7次抄截的防守表現，真的各種神紀錄都出爐了！大家覺得要達成單場7次抄截比較難，還是單場20個籃板比較難？",
+          "debate": "在現代高節奏的比賽中，要同時在進攻與防守端維持高效率非常不容易。無論是 Mitchell 與 SGA 的單場40+得分，或是 Daniels 單場7次抄截的防守破壞力，都展現出頂尖水準。大家覺得球員在追求個人數據紀錄時，對球隊戰術執行會有什麼影響嗎？"
         }
       },
       "news": {
-        "score": 85,
-        "reason": "聯盟近期重要交易傳聞與球隊人事異動消息",
+        "score": 80,
+        "reason": "焦點賽事戰報與球隊未來動態引發關注。",
         "captions": {
-          "data": "近期聯盟焦點包含勇士老闆宣布計劃退休卓雷蒙·格林 23 號球衣、波爾辛吉斯預計放棄近兩千萬買斷金，以及米契爾砍下本季新高 42 分率領騎士擊敗快艇。",
-          "fan": "最近的消息一個比一個還要震撼，球衣退休和球員動向都讓人看得目不轉睛，大家最關注接下來哪一條新聞的後續發展？",
-          "debate": "隨著交易與球員合約傳聞不斷，這些變動會對聯盟各隊的爭冠格局產生什麼樣的化學變化，大家有什麼看法？"
+          "data": "根據今日新聞報導，太陽以121比102輕取殘陣尼克，雷霆靠著 SGA 末節14分險勝熱火，湖人則以116比111力退鵜鶘；此外勇士球團也宣告未來將退休 Draymond Green 的23號球衣。大家對這幾則焦點新聞有什麼看法？",
+          "fan": "今天除了場上比賽打得火熱，勇士老闆宣布要退休嘴綠23號球衣的消息也引發討論，看來他在球隊的歷史地位真的備受肯定！你們覺得未來還有哪些球員的球衣會被退休呢？",
+          "debate": "球隊在面對陣容不齊的對手時順利拿下勝利，而雷霆與湖人也在拉鋸戰中展現抗壓性。同時，球團對於功臣球員的未來規劃也逐漸明朗。大家覺得球隊在建立文化時，老將的留存與球衣退休儀式有多重要？"
         }
       },
       "tomorrow": {
-        "score": 80,
-        "reason": "明日即將迎來的多場精彩NBA例行賽對戰組合",
+        "score": 75,
+        "reason": "明日將有多場精彩賽事即將展開。",
         "captions": {
-          "data": "明日即將開打的賽事包含馬刺對決巫師、魔術迎戰活塞、快艇作客暴龍、七六人交手公鹿、獨行俠對上火箭，以及塞爾提克出戰爵士。",
-          "fan": "跨年過後馬上就有這麼多場比賽可以看，元旦這天真的不怕沒球賽配了，大家明天最期待哪一場對決呢？",
-          "debate": "在明天的幾組對戰中，哪一隊最有可能在客場上演逆襲，大家看好哪幾支球隊能順利拿下勝利？"
+          "data": "明日 NBA 將迎來多場對決，包含聖安東尼奧馬刺對決華盛頓巫師、奧蘭多魔術對戰底特律活塞，以及波士頓塞爾提克迎戰猶他爵士等賽事。大家最期待明天哪一場比賽的交手？",
+          "fan": "元旦假期明天繼續有球賽可以看，真的是球迷的一大福音！大家明天準備好要守在哪一場比賽的轉播前了嗎？",
+          "debate": "隨著賽季進行，各隊都在為排名積極調整。明天的對戰組合中，包含多組不同分區的交手。大家覺得哪一支客場球隊最有可能在明天的比賽中順利踢館成功？"
         }
       },
       "injuries": {
-        "score": 82,
-        "reason": "各隊球員最新傷兵狀況與官方評估進度更新",
+        "score": 75,
+        "reason": "多支球隊主力球員有傷勢及最新狀態更新。",
         "captions": {
-          "data": "各隊傷兵最新動態：老鷹 Jalen Johnson 腳踝受傷 7-10 天後重評；塞爾提克 Jayson Tatum 輪休每日觀察；勇士 Stephen Curry 膝蓋受傷有機會下場復出；湖人 Walker Kessler 生病缺陣。",
-          "fan": "看到球員受傷的消息真的讓人笑不出來，希望大家都能好好休養早日康復，大家覺得哪支球隊受傷兵影響最大？",
-          "debate": "漫長的賽季中傷兵潮往往是決定季後賽席次的關鍵，各隊該如何透過板凳深度來度過這段空窗期，大家怎麼看？"
+          "data": "根據各隊傷兵報告，多位球員目前處於缺陣或每日觀察狀態。例如老鷹 Jalen Johnson 腳踝受傷預計 7-10 天後重評，湖人 Walker Kessler 因身體不適列為出賽成疑，塞爾提克 Jayson Tatum 因輪休列為每日觀察。球員的健康狀況將持續影響球隊陣容調度。",
+          "fan": "看到傷兵名單一長串真的讓人捏一把冷汗，希望大家都能早日康復回到球場上。你們覺得球隊在面對主力輪流缺陣時，最需要誰跳出來扛下重任？",
+          "debate": "在漫長的賽季中，傷病管理與輪休往往是各隊教練團的重要課題。許多球隊因為主力缺陣而必須調整戰術體系。大家認為球隊在面對大面積傷兵時，應該以保護球員健康為優先，還是先顧及眼前的戰績？"
         }
       }
     }
